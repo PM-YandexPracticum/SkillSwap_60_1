@@ -1,0 +1,97 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font: 400 16px / 24px Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  color: #253017;
+}
+
+.label {
+  font: inherit;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #69735d;
+  border-radius: 12px;
+  background-color: #fff;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.input::placeholder,
+.helperText,
+.searchIcon {
+  color: #69735d;
+}
+
+.input::placeholder {
+  opacity: 1;
+}
+
+.input:focus {
+  outline: 2px solid #abd27a;
+  outline-offset: 1px;
+}
+
+.input:disabled,
+.togglePassword:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input:disabled {
+  background-color: #f5f5f5;
+}
+
+.input.error {
+  border-color: var(--color-error);
+}
+
+.helperText,
+.errorText {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.errorText {
+  color: var(--color-error);
+}
+
+.togglePassword,
+.searchIcon {
+  position: absolute;
+}
+
+.togglePassword {
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.searchIcon {
+  left: 20px;
+  pointer-events: none;
+}
+
+.inputWrapper:has(.togglePassword) .input {
+  padding-right: 54px;
+}
+
+.inputWrapper:has(.searchIcon) .input {
+  padding-left: 54px;
+}
