@@ -8,21 +8,131 @@ export const ROUTES = {
   REGISTER: '/register',
 } as const
 
-export const SKILL_CATEGORIES = [
-  'Программирование',
-  'Дизайн',
-  'Языки',
-  'Музыка',
-  'Спорт',
-  'Кулинария',
-  'Фото и видео',
-  'Бизнес',
-  'Другое',
-] as const
-
 export const LOCAL_STORAGE_KEYS = {
   AUTH_USER: 'skillswap_auth_user',
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
 } as const
+
+export interface SkillSubcategory {
+  id: string
+  name: string
+}
+
+export interface SkillCategory {
+  id: string
+  name: string
+  subcategories: SkillSubcategory[]
+}
+
+export const SKILL_CATEGORIES: readonly SkillCategory[] = [
+  {
+    id: 'business-and-career',
+    name: 'Бизнес и карьера',
+    subcategories: [
+      { id: 'team-management', name: 'Управление командой' },
+      { id: 'marketing-and-advertising', name: 'Маркетинг и реклама' },
+      { id: 'sales-and-negotiations', name: 'Продажи и переговоры' },
+      { id: 'personal-brand', name: 'Личный бренд' },
+      { id: 'resume-and-interview', name: 'Резюме и собеседование' },
+      { id: 'time-management', name: 'Тайм-менеджмент' },
+      { id: 'project-management', name: 'Проектное управление' },
+      { id: 'entrepreneurship', name: 'Предпринимательство' },
+    ],
+  },
+  {
+    id: 'creativity-and-art',
+    name: 'Творчество и искусство',
+    subcategories: [
+      { id: 'drawing-and-illustration', name: 'Рисование и иллюстрация' },
+      { id: 'photography', name: 'Фотография' },
+      { id: 'video-editing', name: 'Видеомонтаж' },
+      { id: 'music-and-sound', name: 'Музыка и звук' },
+      { id: 'acting', name: 'Актёрское мастерство' },
+      { id: 'creative-writing', name: 'Креативное письмо' },
+      { id: 'art-therapy', name: 'Арт-терапия' },
+      { id: 'decor-and-diy', name: 'Декор и DIY' },
+    ],
+  },
+  {
+    id: 'foreign-languages',
+    name: 'Иностранные языки',
+    subcategories: [
+      { id: 'english', name: 'Английский' },
+      { id: 'french', name: 'Французский' },
+      { id: 'spanish', name: 'Испанский' },
+      { id: 'german', name: 'Немецкий' },
+      { id: 'chinese', name: 'Китайский' },
+      { id: 'japanese', name: 'Японский' },
+      { id: 'exam-prep', name: 'Подготовка к экзаменам (IELTS, TOEFL)' },
+    ],
+  },
+  {
+    id: 'education-and-development',
+    name: 'Образование и развитие',
+    subcategories: [
+      { id: 'personal-development', name: 'Личностное развитие' },
+      { id: 'learning-skills', name: 'Навыки обучения' },
+      { id: 'cognitive-techniques', name: 'Когнитивные техники' },
+      { id: 'speed-reading', name: 'Скорочтение' },
+      { id: 'teaching-skills', name: 'Навыки преподавания' },
+      { id: 'coaching', name: 'Коучинг' },
+    ],
+  },
+  {
+    id: 'home-and-coziness',
+    name: 'Дом и уют',
+    subcategories: [
+      { id: 'cleaning-and-organization', name: 'Уборка и организация' },
+      { id: 'home-finances', name: 'Домашние финансы' },
+      { id: 'cooking', name: 'Приготовление еды' },
+      { id: 'houseplants', name: 'Домашние растения' },
+      { id: 'repair', name: 'Ремонт' },
+      { id: 'storage', name: 'Хранение вещей' },
+    ],
+  },
+  {
+    id: 'health-and-lifestyle',
+    name: 'Здоровье и лайфстайл',
+    subcategories: [
+      { id: 'yoga-and-meditation', name: 'Йога и медитация' },
+      { id: 'nutrition-and-healthy-lifestyle', name: 'Питание и ЗОЖ' },
+      { id: 'mental-health', name: 'Ментальное здоровье' },
+      { id: 'mindfulness', name: 'Осознанность' },
+      { id: 'physical-training', name: 'Физические тренировки' },
+      { id: 'sleep-and-recovery', name: 'Сон и восстановление' },
+      { id: 'work-life-balance', name: 'Баланс жизни и работы' },
+    ],
+  },
+] as const
+
+export const CITIES = [
+  'Абакан',
+  'Архангельск',
+  'Владивосток',
+  'Волгоград',
+  'Воронеж',
+  'Екатеринбург',
+  'Иркутск',
+  'Казань',
+  'Калининград',
+  'Кемерово',
+  'Краснодар',
+  'Красноярск',
+  'Москва',
+  'Нижний Новгород',
+  'Новосибирск',
+  'Омск',
+  'Пермь',
+  'Ростов-на-Дону',
+  'Самара',
+  'Санкт-Петербург',
+  'Сочи',
+  'Тюмень',
+  'Уфа',
+  'Челябинск',
+  'Ярославль',
+] as const
+
+export type City = (typeof CITIES)[number]
