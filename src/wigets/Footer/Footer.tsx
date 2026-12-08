@@ -9,7 +9,7 @@ export const Footer = () => {
       <div className={styles.container}>
         <div className={styles.leftColumn}>
           <Logo />
-          <p className={styles.copyright}>SkillSwap — 2025</p>
+          <p className={styles.copyright}>SkillSwap — 2026</p>
         </div>
 
         <nav className={styles.navColumns} aria-label="Навигация в подвале">
