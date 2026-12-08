@@ -1,0 +1,28 @@
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: 150%;
+  color: #253017;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s ease;
+}
+
+.navItem:hover {
+  opacity: 0.7;
+}
+
+.arrow {
+  display: block;
+  width: 16px;
+  height: 8px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
