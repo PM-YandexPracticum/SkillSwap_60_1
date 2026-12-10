@@ -2,12 +2,10 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
   width: 100%;
   min-width: 0;
   max-width: 556px;
   min-height: 692px;
-  padding: min(60px, 12%);
   border-radius: var(--radius-lg);
   background-color: #fff;
 }
