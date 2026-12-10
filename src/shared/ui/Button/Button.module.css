@@ -4,7 +4,7 @@
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 12px 24px; 
+  padding: 12px 24px;
   font: 400 var(--font-size-base) / 24px Roboto, sans-serif;
   letter-spacing: 0.02em;
   border: 1px solid transparent;
@@ -15,7 +15,7 @@
 }
 
 .text {
-  color: #253017;
+  color: var(--color-text);
   line-height: inherit;
   white-space: nowrap;
 }

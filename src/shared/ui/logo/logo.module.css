@@ -17,5 +17,5 @@
   font-size: var(--font-size-2xl);
   line-height: 133%;
   letter-spacing: -0.01em;
-  color: #253017;
+  color: var(--color-text);
 }
