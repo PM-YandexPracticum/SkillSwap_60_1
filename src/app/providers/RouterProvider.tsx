@@ -14,20 +14,29 @@ const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const SkillsList = lazy(() => import('@/pages/AllSkillsPage/SkillsList'));
 
 export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={
-          <>
-            <Header />
-            <Suspense fallback={<div>Загрузка...</div>}>
-              <Outlet />
-            </Suspense>
-            <Footer />
-          </>
-        }>
+        <Route
+          element={
+            <>
+              <Header
+                skillsContent={
+                  <Suspense fallback={<div>Загрузка...</div>}>
+                    <SkillsList />
+                  </Suspense>
+                }
+              />
+              <Suspense fallback={<div>Загрузка...</div>}>
+                <Outlet />
+              </Suspense>
+              <Footer />
+            </>
+          }
+        >
           <Route path={ROUTES.HOME} element={<CatalogPage />} />
           <Route path={ROUTES.SKILLS_ALL} element={<AllSkillsPage />} />
           <Route path={ROUTES.SKILL} element={<SkillPage />} />
