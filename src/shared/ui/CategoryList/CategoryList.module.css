@@ -21,9 +21,6 @@
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
 }
 
 .content {
@@ -33,7 +30,7 @@
 }
 
 .title {
-  font-family: 'Jost', var(--font-sans);
+  font-family: Jost, var(--font-sans);
   line-height: 28px;
   font-weight: 500;
   letter-spacing: -1.1%;
@@ -47,7 +44,7 @@
 }
 
 .item {
-  font-family: 'Roboto', var(--font-sans);
+  font-family: Roboto, var(--font-sans);
   font-weight: 400;
   letter-spacing: 2%;
 }
