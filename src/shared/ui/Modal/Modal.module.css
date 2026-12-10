@@ -1,0 +1,48 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.dialog {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 220px;
+  background-color: rgb(142 142 142 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+.popover {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  padding: 60px;
+  background-color: #fff;
+}
+
+.dialog .modal {
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.popover .modal {
+  gap: 40px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+}
+
+.bordered {
+  border: 1px solid #69735d;
+}
