@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants.ts'
-import logoIcon from "@/shared/ui/logo/SkillSwapLogo.svg"
-import styles from './logo.module.css'
+import logoIcon from "@/shared/ui/Logo/SkillSwapLogo.svg"
+import styles from './Logo.module.css'
 
 
 export const Logo = () => {

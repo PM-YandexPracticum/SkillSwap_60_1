@@ -8,12 +8,20 @@ interface NavMenuProps {
   onClick?: () => void
   hasArrow?: boolean
   isOpen?: boolean
+  color?: string
 }
 
-export const NavMenu = ({ text, to, onClick, hasArrow = false, isOpen = false }: NavMenuProps) => {
+export const NavMenu = ({
+  text,
+  to,
+  onClick,
+  hasArrow = false,
+  isOpen = false,
+  color,
+}: NavMenuProps) => {
   if (to) {
     return (
-      <Link to={to} className={styles.navItem}>
+      <Link to={to} className={styles.navItem} style={{ color }}>
         {text}
       </Link>
     )
@@ -24,6 +32,7 @@ export const NavMenu = ({ text, to, onClick, hasArrow = false, isOpen = false }:
       type="button"
       onClick={onClick}
       className={styles.navItem}
+      style={{ color }}
       aria-expanded={hasArrow ? isOpen : undefined}
     >
       <span>{text}</span>

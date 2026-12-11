@@ -1,4 +1,4 @@
-import { Logo } from '@/shared/ui/logo/logo' // или '@/shared/ui/logo', если есть index.ts
+import { Logo } from '@/shared/ui/Logo'
 import { NavMenu } from '@/shared/ui/NavMenu/NavMenu'
 import { ROUTES } from '@/shared/lib/constants'
 import styles from './Footer.module.css'

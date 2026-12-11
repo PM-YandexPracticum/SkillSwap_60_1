@@ -1,0 +1,11 @@
+.container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 556px;
+  min-height: 692px;
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+}
