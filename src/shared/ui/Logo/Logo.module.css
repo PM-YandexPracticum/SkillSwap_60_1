@@ -13,6 +13,7 @@
 }
 
 .text {
+  font-family: Jost, var(--font-sans);
   font-weight: 600;
   font-size: var(--font-size-2xl);
   line-height: 133%;
