@@ -6,7 +6,7 @@
     "type": "teach",
     "category": "Иностранные языки",
     "tags": ["Английский"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/english.jpg",
     "authorId": "1",
     "createdAt": "2026-12-06T10:00:00Z"
   },
@@ -17,7 +17,7 @@
     "type": "teach",
     "category": "Творчество и искусство",
     "tags": ["Фотография"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/photography.jpg",
     "authorId": "2",
     "createdAt": "2026-12-06T11:00:00Z"
   },
@@ -28,7 +28,7 @@
     "type": "learn",
     "category": "Иностранные языки",
     "tags": ["Немецкий"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/german.jpg",
     "authorId": "3",
     "createdAt": "2026-12-06T12:00:00Z"
   },
@@ -39,7 +39,7 @@
     "type": "teach",
     "category": "Бизнес и карьера",
     "tags": ["Тайм-менеджмент"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/time-management.jpg",
     "authorId": "4",
     "createdAt": "2026-12-06T13:00:00Z"
   },
@@ -50,7 +50,7 @@
     "type": "teach",
     "category": "Дом и уют",
     "tags": ["Приготовление еды"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/cooking.jpg",
     "authorId": "5",
     "createdAt": "2026-12-06T14:00:00Z"
   },
@@ -61,7 +61,7 @@
     "type": "learn",
     "category": "Бизнес и карьера",
     "tags": ["Маркетинг и реклама"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/marketing.jpg",
     "authorId": "6",
     "createdAt": "2026-12-06T15:00:00Z"
   },
@@ -72,7 +72,7 @@
     "type": "teach",
     "category": "Здоровье и лайфстайл",
     "tags": ["Йога и медитация"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/yoga.jpg",
     "authorId": "7",
     "createdAt": "2026-12-07T10:00:00Z"
   },
@@ -83,7 +83,7 @@
     "type": "learn",
     "category": "Творчество и искусство",
     "tags": ["Видеомонтаж"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/video-editing.jpg",
     "authorId": "8",
     "createdAt": "2026-12-07T11:00:00Z"
   },
@@ -94,7 +94,7 @@
     "type": "teach",
     "category": "Образование и развитие",
     "tags": ["Навыки обучения"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/learning.jpg",
     "authorId": "9",
     "createdAt": "2026-12-07T12:00:00Z"
   },
@@ -105,7 +105,7 @@
     "type": "learn",
     "category": "Дом и уют",
     "tags": ["Домашние растения"],
-    "imageUrl": null,
+    "imageUrl": "/images/skills/plants.jpg",
     "authorId": "10",
     "createdAt": "2026-12-07T13:00:00Z"
   }
