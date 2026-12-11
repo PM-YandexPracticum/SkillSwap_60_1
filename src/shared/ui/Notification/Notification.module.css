@@ -52,26 +52,6 @@
   white-space: nowrap;
 }
 
-.actionBadge {
-  display: none;
-  flex-shrink: 0;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background-color: #fff;
-  color: #253017;
-  font-family: Roboto, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.interactive:hover .actionBadge,
-.interactive:focus-visible .actionBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .closeButton {
   position: absolute;
   top: 8px;

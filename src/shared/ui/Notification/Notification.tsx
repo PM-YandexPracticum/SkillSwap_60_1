@@ -7,7 +7,6 @@ export interface NotificationProps {
   message: string
   to?: string
   icon?: ReactNode
-  actionLabel?: string
   className?: string
   onClose?: () => void
   onClick?: () => void
@@ -56,7 +55,6 @@ export const Notification = ({
   message,
   to,
   icon,
-  actionLabel = 'Перейти',
   className,
   onClose,
   onClick,
@@ -114,12 +112,6 @@ export const Notification = ({
       <span className={styles.message} title={message}>
         {message}
       </span>
-
-      {isInteractive && actionLabel && (
-        <span className={styles.actionBadge} aria-hidden="true">
-          {actionLabel}
-        </span>
-      )}
 
       <button
         type="button"
