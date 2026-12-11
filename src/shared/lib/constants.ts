@@ -136,3 +136,24 @@ export const CITIES = [
 ] as const
 
 export type City = (typeof CITIES)[number]
+
+// Цвета для тегов в зависимости от категории навыка
+export const CATEGORY_TAG_COLORS: Record<string, { bg: string; text: string }> = {
+  'business-and-career': { bg: '#e0e7ff', text: '#3730a3' },
+  'creativity-and-art': { bg: '#fce7f3', text: '#831843' },
+  'foreign-languages': { bg: '#fef3c7', text: '#92400e' },
+  'education-and-development': { bg: '#f3e8ff', text: '#6b21a8' },
+  'home-and-coziness': { bg: '#ffedd5', text: '#9a3412' },
+  'health-and-lifestyle': { bg: '#dcfce7', text: '#166534' },
+  'default': { bg: '#f3f4f6', text: '#374151' },
+};
+
+// Функция для получения цвета по id категории
+export const getTagColors = (categoryId?: string) => {
+  if (!categoryId) return CATEGORY_TAG_COLORS['default'];
+  return CATEGORY_TAG_COLORS[categoryId] || CATEGORY_TAG_COLORS['default'];
+};
+
+
+// Максимальное количество видимых тегов в одной секции
+export const MAX_VISIBLE_TAGS = 2;
