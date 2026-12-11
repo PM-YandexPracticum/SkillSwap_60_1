@@ -1,0 +1,30 @@
+.conteiner {
+    width: 212px;
+}
+
+.registration_title {
+    font-family: Jost, var(--font-sans);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.registration_step {
+    display: flex;
+    gap: 16px;
+}
+
+
+.registration__line_green {
+    width: 60px;
+    height: 4px;
+    background-color: #ABD27A;
+}
+
+.registration__line_grey {
+    width: 60px;
+    height: 4px;
+    background-color: #E4E8DF;
+}
