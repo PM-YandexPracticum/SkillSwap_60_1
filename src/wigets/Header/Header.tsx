@@ -1,4 +1,4 @@
-import Logo from '@/shared/ui/logo';
+import { Logo } from '@/shared/ui/Logo'
 import { NavMenu } from '@/shared/ui/NavMenu/NavMenu';
 import styles from './Header.module.css';
 import { Input } from '@/shared/ui/Input';
