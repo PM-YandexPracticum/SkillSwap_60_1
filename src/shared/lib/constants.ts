@@ -1,13 +1,11 @@
 export const ROUTES = {
   HOME: '/',
-  SKILLS_ALL: '/skills',
-  SKILL: '/skills/:id',
+  SKILL: '/skill/:id',
   PROFILE: '/profile',
   FAVORITES: '/favorites',
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
-  ABOUT: '/about',
 } as const
 
 export const LOCAL_STORAGE_KEYS = {

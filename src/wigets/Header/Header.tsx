@@ -5,7 +5,7 @@ import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import { useState } from 'react'
 import MoonIcon from './moon.svg?react';
-import {  ROUTES } from '@/shared/lib/constants';
+import { ROUTES } from '@/shared/lib/constants';
 
 export const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
