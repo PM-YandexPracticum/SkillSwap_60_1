@@ -1,0 +1,77 @@
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  min-height: 72px;
+  padding: 20px 36px 20px 24px;
+  background-color: #deeac9;
+  border-radius: var(--radius-lg, 12px);
+  color: #253017;
+  font-family: Jost, Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  background-color: #d4e3b9;
+}
+
+.interactive:active {
+  transform: scale(0.99);
+}
+
+.interactive:focus-visible {
+  outline: 2px solid #abd27a;
+  outline-offset: 2px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: #253017;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.closeButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #253017;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background-color: rgb(37 48 23 / 8%);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #abd27a;
+  outline-offset: 1px;
+}
