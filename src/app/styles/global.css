@@ -1,3 +1,39 @@
+@font-face {
+    font-family: Roboto;
+    src: url("../../../public/fonts/Roboto-Bold.woff2") format('woff2'),
+        url("../../../public/fonts/Roboto-Bold.woff") format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url("../../../public/fonts/Roboto-Regular.woff2") format('woff2'),
+        url("../../../public/fonts/Roboto-Regular.woff") format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url("../../../public/fonts/Roboto-Medium.woff2") format('woff2'),
+        url("../../../public/fonts/Roboto-Medium.woff") format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Jost;
+    src: url("../../../public/fonts/Jost-Medium.woff2") format('woff2'),
+        url("../../../public/fonts/Jost-Medium.woff") format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ─── CSS Custom Properties ─────────────────────────────── */
 :root {
   /* Colors */
@@ -20,7 +56,7 @@
   --space-2xl: 48px;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-sans: 'Roboto', 'Jost', sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
