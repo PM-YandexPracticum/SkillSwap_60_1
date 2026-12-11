@@ -1,0 +1,109 @@
+
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 12px 44px 12px 20px;
+  border: 1px solid #69735D;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.input::placeholder {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 16px;
+  height: 8px;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.arrowOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.search {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 12px 40px 12px 20px;
+  border: 1px solid #69735D;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.search::placeholder {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.clearButton img {
+  width: 11px;
+  height: 11px;
+}
+
+.options {
+  width: 100%;
+  max-height: 200px;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.option {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #69735D;
+}
