@@ -1,8 +1,10 @@
-import { useState } from 'react';
 import styles from './Step.module.css';
 
-export const Step = () => {
-    const [step, setStep] = useState(1);
+type StepProps = {
+    step: number;
+};
+
+export const Step = ({step}:StepProps) => {
 
     return (
         <div className={styles.conteiner}>
