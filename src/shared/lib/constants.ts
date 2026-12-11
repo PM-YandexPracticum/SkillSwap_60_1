@@ -147,13 +147,3 @@ export const CATEGORY_TAG_COLORS: Record<string, { bg: string; text: string }> =
   'health-and-lifestyle': { bg: '#dcfce7', text: '#166534' },
   'default': { bg: '#f3f4f6', text: '#374151' },
 };
-
-// Функция для получения цвета по id категории
-export const getTagColors = (categoryId?: string) => {
-  if (!categoryId) return CATEGORY_TAG_COLORS['default'];
-  return CATEGORY_TAG_COLORS[categoryId] || CATEGORY_TAG_COLORS['default'];
-};
-
-
-// Максимальное количество видимых тегов в одной секции
-export const MAX_VISIBLE_TAGS = 2;

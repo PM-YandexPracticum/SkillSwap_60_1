@@ -19,15 +19,3 @@ export function truncate(str: string, maxLength: number): string {
 export function generateId(): string {
   return crypto.randomUUID()
 }
-
-//Разделяет массив на видимую часть и количество скрытых элементов
-export const getVisibleTags = <T,>(items: T[], maxVisible: number) => {
-  if (items.length <= maxVisible) {
-    return { visible: items, hiddenCount: 0 };
-  }
-  
-  return {
-    visible: items.slice(0, maxVisible),
-    hiddenCount: items.length - maxVisible,
-  };
-};
