@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 324px;
+  padding: 20px;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userInfo {
+  min-width: 0;
+}
+
+.name,
+.location {
+  margin: 0;
+}
+
+.favorite {
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.card .button {
+  width: 100%;
+}
+
+.card .exchangeRequested {
+  background-color: #fff;
+}
