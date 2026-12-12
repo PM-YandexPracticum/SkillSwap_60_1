@@ -25,7 +25,7 @@
   padding: 12px 20px;
   border: 1px solid #69735d;
   border-radius: 12px;
-  background-color: var(--color-bg);
+  background-color: #fff;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -34,7 +34,7 @@
 .input::placeholder,
 .helperText,
 .searchIcon {
-  color: var(--color-text-secondary);
+  color: #69735d;
 }
 
 .input::placeholder {

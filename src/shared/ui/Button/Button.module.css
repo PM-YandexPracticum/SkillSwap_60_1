@@ -15,7 +15,7 @@
 }
 
 .text {
-  color: var(--color-text);
+  color: #253017;
   line-height: inherit;
   white-space: nowrap;
 }

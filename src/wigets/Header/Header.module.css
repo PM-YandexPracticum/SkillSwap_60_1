@@ -1,10 +1,17 @@
 .header {
   width: 100%;
   background-color: var(--color-bg-secondary);
+  display: flex;
+  justify-content: center;
+}
+
+.headerContainer {
+  width: 100%;
+  background-color: var(--color-bg-secondary);
   padding: 36px 36px 20px;
   display: flex;
   gap: var(--space-xl);
-  position: relative;
+  max-width: 1440px;
 }
 
 .navigation {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import ArrowIcon from './Arrow.svg?react'
+import arrowIcon from './Arrow.svg'
 import styles from './NavMenu.module.css'
 
 interface NavMenuProps {
@@ -37,7 +37,9 @@ export const NavMenu = ({
     >
       <span>{text}</span>
       {hasArrow && (
-        <ArrowIcon
+        <img
+          src={arrowIcon}
+          alt=""
           aria-hidden="true"
           className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`}
         />
