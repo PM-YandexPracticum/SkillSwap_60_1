@@ -22,8 +22,10 @@ function Option({ placeholder, options }: OptionProps) {
   )
 
   const toggleDropdown = () => {
-    setIsOpen(!isOpen)
+  if (!isOpen) {
+    setIsOpen(true)
     setSearch('')
+  }
   }
 
   const handleSelect = (option: string) => {
@@ -33,60 +35,50 @@ function Option({ placeholder, options }: OptionProps) {
   }
 
   return (
-    <div className={styles.dropdown}>
-      <div className={styles.inputWrapper}>
-        <input
-          className={styles.input}
-          placeholder={placeholder}
-          value={selectedOption ?? ''}
-          readOnly
-          onClick={toggleDropdown}
-        />
+  <div className={styles.dropdown}>
+    <div className={styles.inputWrapper}>
+      <input
+        className={styles.input}
+        placeholder={placeholder}
+        value={isOpen ? search : selectedOption ?? ''}
+        readOnly={!isOpen}
+        onClick={toggleDropdown}
+        onChange={(event) => setSearch(event.target.value)}
+      />
 
+      {isOpen && search ? (
+        <button
+          className={styles.clearButton}
+          type="button"
+          onClick={() => setSearch('')}
+          aria-label="Очистить поиск"
+        >
+          <img src={cross} alt="" />
+        </button>
+      ) : (
         <img
           className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`}
           src={arrow}
           alt=""
         />
-      </div>
-
-      {isOpen && (
-        <>
-          <div className={styles.searchWrapper}>
-            <input
-              className={styles.search}
-              placeholder="Поиск..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            {search && (
-              <button
-                className={styles.clearButton}
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label="Очистить поиск"
-              >
-                <img src={cross} alt="" />
-              </button>
-            )}
-          </div>
-
-          <ul className={styles.options}>
-            {filteredOptions.map((option) => (
-              <li
-                className={styles.option}
-                key={option}
-                onClick={() => handleSelect(option)}
-              >
-                {option}
-              </li>
-            ))}
-          </ul>
-        </>
       )}
     </div>
-  )
+
+    {isOpen && (
+      <ul className={styles.options}>
+        {filteredOptions.map((option) => (
+          <li
+            className={styles.option}
+            key={option}
+            onClick={() => handleSelect(option)}
+          >
+            {option}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+)
 }
 
 export default Option
