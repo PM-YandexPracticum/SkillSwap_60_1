@@ -8,7 +8,7 @@ export interface Skill {
   type: SkillType
   category: string
   tags: string[]
-  imageUrl: string | null
+  imageUrl: string[]
   authorId: string
   createdAt: string
 }
@@ -19,6 +19,7 @@ export interface User {
   name: string
   email: string
   avatarUrl: string | null
+  likesCount: number
   createdAt: string
 }
 
