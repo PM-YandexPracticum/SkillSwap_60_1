@@ -13,10 +13,16 @@
   backdrop-filter: blur(4px);
 }
 
+
+/* Позиционирование слоя поповера (бэдропа).
+ * Внутреннюю раскладку контента задают внутри children,
+ * а точечный сдвиг самого окна — через className / style на Modal. */
+
 .popover {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: flex-start;
+  padding-top: 10px;
   background-color: transparent;
   backdrop-filter: none;
 }
@@ -29,6 +35,12 @@
   border-radius: 12px;
   padding: 60px;
   background-color: #fff;
+}
+
+
+body:has(.modal),
+html:has(.modal) {
+  overflow: hidden;
 }
 
 .dialog .modal {
