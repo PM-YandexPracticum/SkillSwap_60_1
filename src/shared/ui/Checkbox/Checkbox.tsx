@@ -5,8 +5,7 @@ type Mode = 'radio' | 'checkbox'
 
 interface Category {
   id: string
-  label: string
-  value: string
+  name: string
   children?: Category[]
 }
 
@@ -33,11 +32,13 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
     applySelection([id])
   }
   const handleCheckbox = (id: string) => {
-    const next = current.includes(id) 
-      ? current.filter((item) => item !== id)
-      : [...current, id]
-    applySelection(next) 
+    const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    applySelection(next)
   }
+  const collectLeafIds = (category: Category): string[] =>
+    category.children && category.children.length > 0
+      ? category.children.flatMap(collectLeafIds)
+      : [category.id]
 
   const toggleExpand = (id: string) => {
     setExpanded((prev) => {
@@ -54,13 +55,18 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
     list.map((item) => {
       const hasChildren = Array.isArray(item.children) && item.children.length > 0
       const isExpanded = expanded.has(item.id)
+      const leafIds = hasChildren ? collectLeafIds(item) : []
+      const allSelected =
+        mode === 'checkbox' && leafIds.length > 0 && leafIds.every((id) => current.includes(id))
       return hasChildren ? (
         <li key={item.id} className={styles.category}>
           <div className={styles.categoryRow} style={{ paddingLeft: indent * 24 }}>
             <label className={styles.label}>
               <input
                 type="checkbox"
-                className={`${styles.visuallyHidden} ${styles.checkboxInput}`}
+                className={`${styles.visuallyHidden} ${styles.checkboxInput} ${
+                  allSelected ? styles.allSelected : isExpanded ? styles.openCategory : ''
+                }`}
                 checked={isExpanded}
                 onChange={() => toggleExpand(item.id)}
               />
@@ -79,7 +85,7 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
                 }
               }}
             >
-              {item.label}
+              {item.name}
             </span>
 
             <span
@@ -115,7 +121,7 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
               />
             )}
             <span className={styles.marker} aria-hidden="true" />
-            <span className={styles.labelText}>{item.label}</span>
+            <span className={styles.labelText}>{item.name}</span>
           </label>
         </li>
       )
