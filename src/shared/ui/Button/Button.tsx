@@ -1,8 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import styles from './Button.module.css'
+import { useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import styles from './Button.module.css'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'neutral' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'neutral' | 'ghost' | 'tag'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
@@ -23,8 +23,11 @@ export const Button = ({
   className,
   type = 'button',
   disabled = false,
+  onClick,
   ...rest
 }: ButtonProps) => {
+  const [isRemoved, setIsRemoved] = useState(false)
+
   const buttonClassName = [
     styles.button,
     styles[variant],
@@ -34,6 +37,36 @@ export const Button = ({
   ]
     .filter(Boolean)
     .join(' ')
+
+  if (variant === 'tag') {
+    if (isRemoved) return null
+
+    const handleRemoveClick = (e: MouseEvent<HTMLButtonElement>) => {
+      if (disabled) return
+      if (onClick) {
+        onClick(e)
+      } else {
+        setIsRemoved(true)
+      }
+    }
+
+    return (
+      <div className={buttonClassName}>
+        <span className={styles.text}>{children}</span>
+
+        <button
+          type="button"
+          className={styles.icon}
+          aria-label="Удалить"
+          disabled={disabled}
+          onClick={handleRemoveClick}
+          {...rest}
+        >
+          ×
+        </button>
+      </div>
+    )
+  }
 
   const content = (
     <>
@@ -52,6 +85,7 @@ export const Button = ({
       )}
     </>
   )
+
   if (to) {
     return (
       <Link
@@ -59,7 +93,11 @@ export const Button = ({
         className={buttonClassName}
         aria-disabled={disabled}
         onClick={(e) => {
-          if (disabled) e.preventDefault()
+          if (disabled) {
+            e.preventDefault()
+            return
+          }
+          onClick?.(e as unknown as MouseEvent<HTMLButtonElement>)
         }}
       >
         {content}
@@ -68,7 +106,13 @@ export const Button = ({
   }
 
   return (
-    <button type={type} className={buttonClassName} disabled={disabled} {...rest}>
+    <button
+      type={type}
+      className={buttonClassName}
+      disabled={disabled}
+      onClick={onClick}
+      {...rest}
+    >
       {content}
     </button>
   )
