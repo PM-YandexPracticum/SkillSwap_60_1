@@ -1,0 +1,52 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.iconContainer {
+  width: 40px;
+  height: 40px;
+  background-image: url("../../image/LightBulbMini.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  flex-shrink: 0;
+  border: 3.33px solid transparent;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  color: #253017;
+  font-weight: 400;
+}
+
+.mainText {
+  display: inline-block;
+}
+
+.secondaryText {
+  font-size: 0.75rem;
+  line-height: 133%;
+}
+
+.date {
+  margin-left: auto;
+  color: #69735d;
+  text-transform: lowercase;
+}
+
+.buttonContainer {
+  display: flex;
+  width: 114px;
+  height: 48px;
+  flex-shrink: 0;
+}

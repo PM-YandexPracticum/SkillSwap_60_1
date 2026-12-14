@@ -4,104 +4,119 @@
     "name": "Мария",
     "email": "maria@example.com",
     "avatarUrl": "/images/avatars/Maria1.jpg",
-    "createdAt": "2026-12-01T10:00:00Z"
+    "createdAt": "2026-12-01T10:00:00Z",
+    "likesCount": 12
   },
   {
     "id": "2",
     "name": "Александр",
     "email": "alexander@example.com",
     "avatarUrl": "/images/avatars/Aleksandr2.jpg",
-    "createdAt": "2026-12-01T11:00:00Z"
+    "createdAt": "2026-12-01T11:00:00Z",
+    "likesCount": 8
   },
   {
     "id": "3",
     "name": "Елена",
     "email": "elena@example.com",
     "avatarUrl": "/images/avatars/Elena3.jpg",
-    "createdAt": "2026-12-01T12:00:00Z"
+    "createdAt": "2026-12-01T12:00:00Z",
+    "likesCount": 24
   },
   {
     "id": "4",
     "name": "Дмитрий",
     "email": "dmitry@example.com",
     "avatarUrl": "/images/avatars/Dmitriy4.jpg",
-    "createdAt": "2026-12-02T10:00:00Z"
+    "createdAt": "2026-12-02T10:00:00Z",
+    "likesCount": 5
   },
   {
     "id": "5",
     "name": "Ирина",
     "email": "irina@example.com",
     "avatarUrl": "/images/avatars/Irina5.jpg",
-    "createdAt": "2026-12-02T11:00:00Z"
+    "createdAt": "2026-12-02T11:00:00Z",
+    "likesCount": 17
   },
   {
     "id": "6",
     "name": "Анна",
     "email": "anna@example.com",
     "avatarUrl": "/images/avatars/Anna6.jpg",
-    "createdAt": "2026-12-02T12:00:00Z"
+    "createdAt": "2026-12-02T12:00:00Z",
+    "likesCount": 0
   },
   {
     "id": "7",
     "name": "Андрей",
     "email": "andrey@example.com",
     "avatarUrl": "/images/avatars/Andrey7.jpg",
-    "createdAt": "2026-12-03T10:00:00Z"
+    "createdAt": "2026-12-03T10:00:00Z",
+    "likesCount": 31
   },
   {
     "id": "8",
     "name": "Николай",
     "email": "nikolay@example.com",
     "avatarUrl": "/images/avatars/Nikolay8.jpg",
-    "createdAt": "2026-12-03T11:00:00Z"
+    "createdAt": "2026-12-03T11:00:00Z",
+    "likesCount": 9
   },
   {
     "id": "9",
     "name": "Ольга",
     "email": "olga@example.com",
     "avatarUrl": "/images/avatars/Olga9.jpg",
-    "createdAt": "2026-12-03T12:00:00Z"
+    "createdAt": "2026-12-03T12:00:00Z",
+    "likesCount": 15
   },
   {
     "id": "10",
     "name": "Максим",
     "email": "maxim@example.com",
     "avatarUrl": "/images/avatars/Maxim10.jpg",
-    "createdAt": "2026-12-04T10:00:00Z"
+    "createdAt": "2026-12-04T10:00:00Z",
+    "likesCount": 3
   },
   {
     "id": "11",
     "name": "Светлана",
     "email": "svetlana@example.com",
     "avatarUrl": "/images/avatars/Svetlana11.jpg",
-    "createdAt": "2026-12-04T11:00:00Z"
+    "createdAt": "2026-12-04T11:00:00Z",
+    "likesCount": 21
   },
   {
     "id": "12",
     "name": "Алексей",
     "email": "alexey@example.com",
     "avatarUrl": "/images/avatars/Alexey12.jpg",
-    "createdAt": "2026-12-04T12:00:00Z"
+    "createdAt": "2026-12-04T12:00:00Z",
+    "likesCount": 6
   },
   {
     "id": "13",
     "name": "Виктория",
     "email": "victoria@example.com",
     "avatarUrl": "/images/avatars/Victoria13.jpg",
-    "createdAt": "2026-12-05T10:00:00Z"
+    "createdAt": "2026-12-05T10:00:00Z",
+    "likesCount": 14
   },
   {
     "id": "14",
     "name": "Сергей",
     "email": "sergey@example.com",
     "avatarUrl": "/images/avatars/Sergey14.jpg",
-    "createdAt": "2026-12-05T11:00:00Z"
+    "createdAt": "2026-12-05T11:00:00Z",
+    "likesCount": 2
   },
   {
     "id": "15",
     "name": "Екатерина",
     "email": "ekaterina@example.com",
     "avatarUrl": "/images/avatars/Ekaterina15.jpg",
-    "createdAt": "2026-12-05T12:00:00Z"
+    "createdAt": "2026-12-05T12:00:00Z",
+    "likesCount": 19
   }
 ]

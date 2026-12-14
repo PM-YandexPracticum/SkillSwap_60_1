@@ -6,7 +6,13 @@
     "type": "teach",
     "category": "Иностранные языки",
     "tags": ["Английский"],
-    "imageUrl": "/images/skills/english.jpg",
+    "imageUrl": [
+      "/images/skills/english.jpg",
+      "/images/skills/english-2.jpg",
+      "/images/skills/english-3.jpg",
+      "/images/skills/english-4.jpg",
+      "/images/skills/english-5.jpg"
+    ],
     "authorId": "1",
     "createdAt": "2026-12-06T10:00:00Z"
   },
@@ -17,7 +23,12 @@
     "type": "teach",
     "category": "Творчество и искусство",
     "tags": ["Фотография"],
-    "imageUrl": "/images/skills/photography.jpg",
+    "imageUrl": [
+      "/images/skills/photography.jpg",
+      "/images/skills/photography-2.jpg",
+      "/images/skills/photography-3.jpg",
+      "/images/skills/photography-4.jpg"
+    ],
     "authorId": "2",
     "createdAt": "2026-12-06T11:00:00Z"
   },
@@ -28,7 +39,7 @@
     "type": "learn",
     "category": "Иностранные языки",
     "tags": ["Немецкий"],
-    "imageUrl": "/images/skills/german.jpg",
+    "imageUrl": ["/images/skills/german.jpg"],
     "authorId": "3",
     "createdAt": "2026-12-06T12:00:00Z"
   },
@@ -39,7 +50,7 @@
     "type": "teach",
     "category": "Бизнес и карьера",
     "tags": ["Тайм-менеджмент"],
-    "imageUrl": "/images/skills/time-management.jpg",
+    "imageUrl": ["/images/skills/time-management.jpg"],
     "authorId": "4",
     "createdAt": "2026-12-06T13:00:00Z"
   },
@@ -50,7 +61,7 @@
     "type": "teach",
     "category": "Дом и уют",
     "tags": ["Приготовление еды"],
-    "imageUrl": "/images/skills/cooking.jpg",
+    "imageUrl": ["/images/skills/cooking.jpg"],
     "authorId": "5",
     "createdAt": "2026-12-06T14:00:00Z"
   },
@@ -61,7 +72,7 @@
     "type": "learn",
     "category": "Бизнес и карьера",
     "tags": ["Маркетинг и реклама"],
-    "imageUrl": "/images/skills/marketing.jpg",
+    "imageUrl": ["/images/skills/marketing.jpg"],
     "authorId": "6",
     "createdAt": "2026-12-06T15:00:00Z"
   },
@@ -72,7 +83,12 @@
     "type": "teach",
     "category": "Здоровье и лайфстайл",
     "tags": ["Йога и медитация"],
-    "imageUrl": "/images/skills/yoga.jpg",
+    "imageUrl": [
+      "/images/skills/yoga.jpg",
+      "/images/skills/yoga-2.jpg",
+      "/images/skills/yoga-3.jpg",
+      "/images/skills/yoga-4.jpg"
+    ],
     "authorId": "7",
     "createdAt": "2026-12-07T10:00:00Z"
   },
@@ -83,7 +99,7 @@
     "type": "learn",
     "category": "Творчество и искусство",
     "tags": ["Видеомонтаж"],
-    "imageUrl": "/images/skills/video-editing.jpg",
+    "imageUrl": ["/images/skills/video-editing.jpg"],
     "authorId": "8",
     "createdAt": "2026-12-07T11:00:00Z"
   },
@@ -94,7 +110,7 @@
     "type": "teach",
     "category": "Образование и развитие",
     "tags": ["Навыки обучения"],
-    "imageUrl": "/images/skills/learning.jpg",
+    "imageUrl": ["/images/skills/learning.jpg"],
     "authorId": "9",
     "createdAt": "2026-12-07T12:00:00Z"
   },
@@ -105,7 +121,7 @@
     "type": "learn",
     "category": "Дом и уют",
     "tags": ["Домашние растения"],
-    "imageUrl": "/images/skills/plants.jpg",
+    "imageUrl": ["/images/skills/plants.jpg"],
     "authorId": "10",
     "createdAt": "2026-12-07T13:00:00Z"
   }

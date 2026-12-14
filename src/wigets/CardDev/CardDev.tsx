@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { CircleImage } from '@/shared/ui/CircleImage'
-import githubIcon from './git.svg'
 import styles from './CardDev.module.css'
 
 interface CardDevProps {
@@ -48,7 +47,7 @@ export const CardDev = ({ avatar, name, role, about, githubUrl }: CardDevProps) 
             rel="noopener noreferrer"
             className={styles.githubLink}
           >
-            <img src={githubIcon} alt="" aria-hidden="true" className={styles.githubIcon} />
+            <img src="/images/svg/git.svg" alt="" aria-hidden="true" className={styles.githubIcon} />
             <span>{githubUrl}</span>
           </a>
         </div>
