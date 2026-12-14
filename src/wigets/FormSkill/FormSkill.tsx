@@ -15,6 +15,7 @@ const DEFAULT_VALUES: FormSkillValues = {
 
 export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) => {
   const [values, setValues] = useState<FormSkillValues>(initialValues ?? DEFAULT_VALUES)
+  const [isDragging, setIsDragging] = useState(false)
   const subcategories = values.category
     ? (SKILL_CATEGORIES.find((category) => category.id === values.category)?.subcategories ?? [])
     : SKILL_CATEGORIES.flatMap((category) => category.subcategories)
@@ -36,6 +37,21 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
       ...prev,
       category: category?.id ?? prev.category,
       subcategory: subcategoryId,
+    }))
+  }
+  const addImages = (files: FileList | File[]) => {
+    const images = Array.from(files).filter((file) => file.type.startsWith('image/'))
+
+    setValues((prev) => ({
+      ...prev,
+      images: [...prev.images, ...images],
+    }))
+  }
+
+  const removeImage = (index: number) => {
+    setValues((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index),
     }))
   }
   const isFormValid = Boolean(
@@ -108,6 +124,57 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
           required
         />
       </label>
+
+      <div
+        className={`${styles.dropzone} ${isDragging ? styles.dragging : ''}`}
+        onDragOver={(event) => {
+          event.preventDefault()
+          setIsDragging(true)
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={(event) => {
+          event.preventDefault()
+          setIsDragging(false)
+          addImages(event.dataTransfer.files)
+        }}
+      >
+        <p>Перетащите или выберите изображения навыка</p>
+
+        <label className={styles.uploadLabel}>
+          <img src="/images/svg/GalleryAdd.svg" alt="" aria-hidden="true" />
+          Выбрать изображения
+          <input
+            className={styles.fileInput}
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={(event) => {
+              if (event.target.files) {
+                addImages(event.target.files)
+              }
+              event.target.value = ''
+            }}
+          />
+        </label>
+      </div>
+
+      {values.images.length > 0 && (
+        <ul className={styles.fileList}>
+          {values.images.map((image, index) => (
+            <li className={styles.fileItem} key={`${image.name}-${index}`}>
+              <span>{image.name}</span>
+              <button
+                type="button"
+                className={styles.removeButton}
+                onClick={() => removeImage(index)}
+                aria-label={`Удалить ${image.name}`}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className={styles.actions}>
         <Button variant="secondary" type="button" onClick={onBack} fullWidth>
