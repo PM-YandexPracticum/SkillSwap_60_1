@@ -1,0 +1,1 @@
+export { ModalApproved, type ModalApprovedProps } from './ModalApproved'

@@ -1,0 +1,114 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 324px;
+  min-height: 368px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #253017;
+  font-family: Roboto, sans-serif;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 100px;
+  margin-bottom: 20px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: 'Open Sans', Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.011em;
+}
+
+.location {
+  margin: 0;
+}
+
+.location,
+.tags > * {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.favorite {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skills + .skills {
+  margin-top: 12px;
+}
+
+.skills h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tags > * {
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.card .button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: 1px solid #abd27a;
+  border-radius: 12px;
+  background-color: #abd27a;
+  color: #253017;
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  gap: 8px;
+}
+
+.card .exchangeRequested {
+  background-color: #fff;
+}
