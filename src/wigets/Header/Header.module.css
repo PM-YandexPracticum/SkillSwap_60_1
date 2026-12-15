@@ -1,0 +1,44 @@
+.header {
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  justify-content: center;
+}
+
+.headerContainer {
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  padding: 36px 36px 20px;
+  display: flex;
+  gap: var(--space-xl);
+  max-width: 1440px;
+}
+
+.navigation {
+  display: flex;
+  gap: var(--space-lg);
+  flex-shrink: 0;
+}
+
+.actionContainer {
+  display: flex;
+  gap: var(--space-lg);
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  color: var(--color-text);
+}
+
+.actionButton {
+  color: var(--color-text);
+}
+
+.userGroup {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
