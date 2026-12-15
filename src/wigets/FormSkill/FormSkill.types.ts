@@ -1,10 +1,6 @@
-export interface FormSkillValues {
-  title: string
-  category: string
-  subcategory: string
-  description: string
-  images: File[]
-}
+import type { FormSkillValues } from '../../features/FormSkill'
+
+export type { FormSkillValues }
 
 export interface FormSkillProps {
   initialValues?: FormSkillValues
