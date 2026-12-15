@@ -45,6 +45,7 @@
   mask-position: center;
   mask-size: contain;
 }
+
 .content {
   display: flex;
   flex-direction: column;
