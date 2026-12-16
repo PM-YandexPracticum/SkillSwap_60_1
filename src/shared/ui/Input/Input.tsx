@@ -1,8 +1,10 @@
+import type React from 'react'
 import { useState, useId } from 'react'
 import styles from './Input.module.css'
+import calendar from '../../image/Calendar.svg'
 
 export interface InputProps {
-  type?: 'text' | 'email' | 'password' | 'search'
+  type?: 'text' | 'email' | 'password' | 'search' | 'date'
   label?: string
   placeholder?: string
   value: string
@@ -12,6 +14,10 @@ export interface InputProps {
   disabled?: boolean
   id?: string
   name?: string
+  readOnly?: boolean
+  onClick?: (event: React.MouseEvent<HTMLInputElement>) => void
+  autoComplete?: string
+
 }
 
 export const Input = ({
@@ -21,6 +27,9 @@ export const Input = ({
   error,
   helperText,
   disabled = false,
+  readOnly,
+  onClick,
+  autoComplete,
   id,
   ...inputProps
 }: InputProps) => {
@@ -59,11 +68,23 @@ export const Input = ({
           id={inputId}
           type={isPassword && isPasswordVisible ? 'text' : type}
           onChange={(event) => onChange(event.target.value)}
+          readOnly={readOnly}
+          onClick={onClick}
+          autoComplete={autoComplete}
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={description ? descriptionId : undefined}
           className={`${styles.input} ${error ? styles.error : ''}`}
         />
+        {type === 'date' && (
+          <img
+            src={calendar}
+            alt="календарь"
+            className={styles.calendarIcon}
+            aria-hidden="true"
+          />
+        )}
+
         {isPassword && (
           <button
             type="button"

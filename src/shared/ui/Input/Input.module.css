@@ -31,6 +31,21 @@
   letter-spacing: inherit;
 }
 
+.input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input[type='date'] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
 .input::placeholder,
 .helperText,
 .searchIcon {
@@ -95,3 +110,16 @@
 .inputWrapper:has(.searchIcon) .input {
   padding-left: 54px;
 }
+
+
+.calendarIcon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+
