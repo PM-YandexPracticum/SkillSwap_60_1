@@ -1,4 +1,5 @@
 import { SKILL_CATEGORIES } from '../../shared/lib/constants';
+import { CategoryList } from '../../shared/ui/CategoryList/CategoryList';
 import styles from './AllSkillsCategory.module.css';
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -10,32 +11,27 @@ const CATEGORY_ICONS: Record<string, string> = {
   'health-and-lifestyle': '/images/svg/health.svg',
 };
 
+const CATEGORY_COLORS: Record<string, string> = {
+  'business-and-career': '#F3E8FF',
+  'creativity-and-art': '#FCE7F3',
+  'foreign-languages': '#FEF3C7',
+  'education-and-development': '#E0F2FE',
+  'home-and-coziness': '#FFEDD5',
+  'health-and-lifestyle': '#DCFCE7',
+};
+
 export const AllSkillsCategory = () => {
   return (
     <div className={styles.window}>
       <div className={styles.grid}>
         {SKILL_CATEGORIES.map((category) => (
-          <div key={category.id} className={styles.category}>
-            <div className={styles.header}>
-              <img
-                src={CATEGORY_ICONS[category.id]}
-                alt=""
-                aria-hidden="true"
-                className={styles.icon}
-              />
-              <h3 className={styles.title}>{category.name}</h3>
-            </div>
-
-            <ul className={styles.list}>
-              {category.subcategories.map((sub) => (
-                <li key={sub.id} className={styles.item}>
-                  <button type="button" className={styles.link}>
-                    {sub.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CategoryList
+            key={category.id}
+            iconSrc={CATEGORY_ICONS[category.id]}
+            title={category.name}
+            circleColor={CATEGORY_COLORS[category.id]}
+            subcategories={category.subcategories.map((sub) => sub.name)}
+          />
         ))}
       </div>
     </div>

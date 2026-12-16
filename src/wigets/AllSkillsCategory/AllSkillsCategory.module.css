@@ -11,63 +11,6 @@
   gap: 24px 64px;
 }
 
-.category {
-  display: flex;
-  flex-direction: column;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.icon {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-}
-
-.title {
-  margin: 0;
-  font-family: Jost, sans-serif;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 24px;
-  color: #253017;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  margin: 0;
-}
-
-.link {
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: Roboto, sans-serif;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
-  color: #253017;
-  text-align: left;
-  cursor: pointer;
-}
-
-.link:hover {
-  opacity: 0.7;
-}
-
 @media (width <= 768px) {
   .window {
     width: 100%;
