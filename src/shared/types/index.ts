@@ -14,10 +14,16 @@ export interface Skill {
 }
 
 // ─── User ────────────────────────────────────────────────
+export type Gender = 'male' | 'female'
 export interface User {
   id: string
   name: string
   email: string
+  password: string
+  gender: Gender
+  birthDate: string
+  city: string
+  about: string
   avatarUrl: string | null
   likesCount: number
   createdAt: string
