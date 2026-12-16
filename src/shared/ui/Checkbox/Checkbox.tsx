@@ -3,7 +3,7 @@ import styles from './Checkbox.module.css'
 
 type Mode = 'radio' | 'checkbox'
 
-interface Category {
+export interface Category {
   id: string
   name: string
   children?: Category[]
@@ -72,7 +72,6 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
               />
               <span className={styles.marker} aria-hidden="true" />
             </label>
-
             <span
               className={styles.categoryName}
               role="button"
@@ -87,14 +86,12 @@ export function Checkbox({ mode, items, selected, onSelectionChange }: CheckboxP
             >
               {item.name}
             </span>
-
             <span
               className={`${styles.toggle} ${isExpanded ? styles.toggleExpanded : ''}`}
               aria-hidden="true"
               onClick={() => toggleExpand(item.id)}
             ></span>
           </div>
-
           {isExpanded && (
             <ul className={styles.sublist}>{renderItems(item.children!, indent + 1)}</ul>
           )}
