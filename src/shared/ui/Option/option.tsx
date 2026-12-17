@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import styles from './Option.module.css'
 
@@ -8,21 +7,19 @@ import cross from './assets/cross.svg'
 export interface OptionProps {
   placeholder: string
   options: string[]
+  value: string | null
+  onChange: (value: string) => void
 }
 
-function Option({ placeholder, options }: OptionProps) {
+function Option({ placeholder, options, value, onChange }: OptionProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const [selectedOption, setSelectedOption] = useState<string | null>(null)
   const [search, setSearch] = useState('')
 
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
         setSearch('')
       }
@@ -36,9 +33,7 @@ function Option({ placeholder, options }: OptionProps) {
   }, [])
 
   const filteredOptions = options.filter(
-    (option) =>
-      option.toLowerCase().includes(search.toLowerCase()) &&
-      option !== selectedOption
+    (option) => option.toLowerCase().includes(search.toLowerCase()) && option !== value,
   )
 
   const toggleDropdown = () => {
@@ -47,22 +42,20 @@ function Option({ placeholder, options }: OptionProps) {
   }
 
   const handleSelect = (option: string) => {
-    setSelectedOption(option)
+    onChange(option)
     setIsOpen(false)
     setSearch('')
   }
 
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
-      <div className={styles.inputWrapper}>
+      <div className={`${styles.inputWrapper} ${isOpen ? styles.dropdownOpen : ''}`}>
         <input
           className={styles.input}
-          placeholder={
-            isOpen && selectedOption ? selectedOption : placeholder
-          }
-          value={isOpen ? search : selectedOption ?? ''}
+          placeholder={isOpen && value ? value : placeholder}
+          value={isOpen ? search : (value ?? '')}
           readOnly={!isOpen}
-          onClick={toggleDropdown}
+          onClick={() => !isOpen && toggleDropdown()}
           onChange={(event) => setSearch(event.target.value)}
         />
 
@@ -76,22 +69,14 @@ function Option({ placeholder, options }: OptionProps) {
             <img src={cross} alt="" />
           </button>
         ) : (
-          <img
-            className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`}
-            src={arrow}
-            alt=""
-          />
+          <img className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`} src={arrow} alt="" />
         )}
       </div>
 
       {isOpen && (
         <ul className={styles.options}>
           {filteredOptions.map((option) => (
-            <li
-              className={styles.option}
-              key={option}
-              onClick={() => handleSelect(option)}
-            >
+            <li className={styles.option} key={option} onClick={() => handleSelect(option)}>
               {option}
             </li>
           ))}
