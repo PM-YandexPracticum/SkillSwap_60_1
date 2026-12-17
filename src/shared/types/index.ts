@@ -8,17 +8,24 @@ export interface Skill {
   type: SkillType
   category: string
   tags: string[]
-  imageUrl: string | null
+  imageUrl: string[]
   authorId: string
   createdAt: string
 }
 
 // ─── User ────────────────────────────────────────────────
+export type Gender = 'male' | 'female'
 export interface User {
   id: string
   name: string
   email: string
+  password: string
+  gender: Gender
+  birthDate: string
+  city: string
+  about: string
   avatarUrl: string | null
+  likesCount: number
   createdAt: string
 }
 

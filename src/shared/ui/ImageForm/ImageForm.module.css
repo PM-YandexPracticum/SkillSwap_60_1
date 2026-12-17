@@ -1,0 +1,26 @@
+.container__image {
+    margin: 132px auto 40px;
+}
+
+.container__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 436px;
+    text-align: center;
+    margin: 0 auto 132px;
+}
+
+.container__title {
+    font-family: Jost, var(--font-sans);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+}
+
+.container__paragraph {
+    font-family: Roboto, var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 2%;
+}

@@ -1,0 +1,72 @@
+.filtersPanel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 40px;
+  min-width: 324px;
+  color: #253017;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  padding-right: 9px;
+  line-height: 28px;
+  letter-spacing: -0.011em;
+  font-family: Jost, sans-serif;
+}
+
+.reset {
+  display: flex;
+  color: #508826;
+  background-color: transparent;
+  gap: 4px;
+  padding: 0;
+  flex-shrink: 0;
+  align-items: center;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.resetIcon {
+  display: block;
+  background-color: #508826;
+  width: 24px;
+  height: 24px;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.categoryContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkboxContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-xl, 20px);
+  line-height: 24px;
+  letter-spacing: -0.011em;
+  font-family: Jost, sans-serif;
+}

@@ -1,0 +1,15 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  border-radius: 12px;
+  width: 260px;
+}
+
+.menuItem {
+  justify-content: flex-start;
+  padding: 0;
+  font-family: Roboto, var(--font-sans);
+  font-weight: 500;
+}
