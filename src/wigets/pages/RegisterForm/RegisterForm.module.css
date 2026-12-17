@@ -1,0 +1,41 @@
+.panel {
+  /* Разделитель AuthForm использует эти токены для линий и отступов. */
+  --color-border: #e4e8df;
+  --space-xs: 2px;
+
+  justify-content: center;
+  padding: clamp(var(--space-sm), calc((100% - 320px) / 2), 60px);
+}
+
+.panel :is(input, button:has(img), button[type='submit']) {
+  /* Строка 24px и две границы по 1px при высоте 48px. */
+  padding-block: 11px;
+}
+
+.panel button:has(img) {
+  gap: 12px;
+  border-color: #69735d;
+}
+
+.panel button:has(img) > :not([aria-hidden]) {
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.panel button[type='submit'] {
+  margin-block: var(--space-sm) 4px;
+}
+
+.panel [id$='-description'] {
+  color: inherit;
+  line-height: 13px;
+}
+
+.panel input[name='password'] + button {
+  color: #000;
+}
+
+.loginPrompt {
+  letter-spacing: 0.02em;
+}
