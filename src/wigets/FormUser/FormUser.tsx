@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent, FormEvent } from 'react'
+import { PlaceForm } from '@/shared/ui/PlaceForm'
 import { Input } from '@/shared/ui/Input'
 import { Button } from '@/shared/ui/Button'
+import { Calendar } from '@/shared/ui/Calendar'
+import Option from '@/shared/ui/Option'
 import type { SkillCategory } from '@/shared/lib/constants'
-import { DateBirthField } from './DateBirthField'
 import styles from './FormUser.module.css'
 
 export type GenderOption = 'Не указан' | 'Мужской' | 'Женский'
@@ -29,6 +31,19 @@ export interface FormUserProps {
 }
 
 const GENDER_OPTIONS: GenderOption[] = ['Не указан', 'Мужской', 'Женский']
+
+const formatDate = (date: Date) => {
+    const day = String(date.getDate()).padStart(2, '0')
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    return `${day}.${month}.${date.getFullYear()}`
+}
+
+const parseDate = (str: string): Date | undefined => {
+    const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(str)
+    if (!match) return undefined
+    const date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]))
+    return Number.isNaN(date.getTime()) ? undefined : date
+}
 
 const ChevronIcon = ({ open }: { open: boolean }) => (
     <svg
@@ -68,24 +83,23 @@ export const FormUser = ({
     const [isDragging, setIsDragging] = useState(false)
     const [name, setName] = useState(initialValues?.name ?? '')
     const [birthDate, setBirthDate] = useState(initialValues?.birthDate ?? '')
-    const [gender, setGender] = useState<GenderOption>(initialValues?.gender ?? 'Не указан')
-    const [city, setCity] = useState(initialValues?.city ?? '')
-    const [cityQuery, setCityQuery] = useState(initialValues?.city ?? '')
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false)
     const [categoryIds, setCategoryIds] = useState<string[]>(initialValues?.categoryIds ?? [])
     const [subcategoryIds, setSubcategoryIds] = useState<string[]>(
         initialValues?.subcategoryIds ?? []
     )
-    const [openDropdown, setOpenDropdown] = useState<
-        'gender' | 'city' | 'category' | 'subcategory' | null
-    >(null)
+    const [openDropdown, setOpenDropdown] = useState<'category' | 'subcategory' | null>(null)
 
     const fileInputRef = useRef<HTMLInputElement>(null)
     const formRef = useRef<HTMLFormElement>(null)
+    const genderWrapperRef = useRef<HTMLDivElement>(null)
+    const cityWrapperRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         const handleOutside = (event: MouseEvent) => {
             if (formRef.current && !formRef.current.contains(event.target as Node)) {
                 setOpenDropdown(null)
+                setIsCalendarOpen(false)
             }
         }
         document.addEventListener('mousedown', handleOutside)
@@ -107,12 +121,6 @@ export const FormUser = ({
         setIsDragging(false)
         applyAvatarFile(event.dataTransfer.files?.[0])
     }
-
-    const filteredCities = useMemo(() => {
-        const query = cityQuery.trim().toLowerCase()
-        if (!query) return cities
-        return cities.filter((item) => item.toLowerCase().includes(query))
-    }, [cities, cityQuery])
 
     const availableSubcategories = useMemo(() => {
         if (categoryIds.length === 0) return []
@@ -152,278 +160,252 @@ export const FormUser = ({
 
     const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
+
+        const genderInput = genderWrapperRef.current?.querySelector('input')
+        const rawGender = genderInput?.value as GenderOption | undefined
+        const resolvedGender: GenderOption =
+            rawGender && GENDER_OPTIONS.includes(rawGender)
+                ? rawGender
+                : initialValues?.gender ?? 'Не указан'
+
+        const cityInput = cityWrapperRef.current?.querySelector('input')
+        const resolvedCity = cityInput?.value.trim() || initialValues?.city || ''
+
         onSubmit({
             avatar,
             avatarPreviewUrl,
             name: name.trim(),
             birthDate,
-            gender,
-            city,
+            gender: resolvedGender,
+            city: resolvedCity,
             categoryIds,
             subcategoryIds,
         })
     }
 
     return (
-        <form
-            ref={formRef}
-            className={`${styles.form} ${className ?? ''}`}
-            onSubmit={handleFormSubmit}
-        >
-            <div className={styles.avatarSection}>
-                <div
-                    role="button"
-                    tabIndex={0}
-                    aria-label="Загрузить аватар"
-                    className={`${styles.avatarDropzone} ${isDragging ? styles.avatarDragging : ''}`}
-                    onClick={() => fileInputRef.current?.click()}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
+        <PlaceForm className={`${styles.card} ${className ?? ''}`}>
+            <form ref={formRef} className={styles.form} onSubmit={handleFormSubmit}>
+                <div className={styles.avatarSection}>
+                    <div
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Загрузить аватар"
+                        className={`${styles.avatarDropzone} ${isDragging ? styles.avatarDragging : ''}`}
+                        onClick={() => fileInputRef.current?.click()}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault()
+                                fileInputRef.current?.click()
+                            }
+                        }}
+                        onDragOver={(e) => {
                             e.preventDefault()
-                            fileInputRef.current?.click()
-                        }
-                    }}
-                    onDragOver={(e) => {
-                        e.preventDefault()
-                        setIsDragging(true)
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={handleDrop}
-                >
-                    {avatarPreviewUrl ? (
-                        <img src={avatarPreviewUrl} alt="Аватар пользователя" className={styles.avatarPreview} />
-                    ) : (
-                        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-                            <circle cx="36" cy="36" r="27" stroke="#253017" strokeWidth="1.5" />
-                            <circle cx="36" cy="28" r="9" stroke="#253017" strokeWidth="1.5" />
-                            <path
-                                d="M19 56c3.5-8 10-12 17-12s13.5 4 17 12"
-                                stroke="#253017"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
+                            setIsDragging(true)
+                        }}
+                        onDragLeave={() => setIsDragging(false)}
+                        onDrop={handleDrop}
+                    >
+                        {avatarPreviewUrl ? (
+                            <img
+                                src={avatarPreviewUrl}
+                                alt="Аватар пользователя"
+                                className={styles.avatarPreview}
                             />
-                            <circle cx="56" cy="56" r="10" fill="#abd27a" />
-                            <path
-                                d="M56 51.5v9M51.5 56h9"
-                                stroke="#fff"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                            />
-                        </svg>
-                    )}
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        className={styles.hiddenInput}
-                        onChange={handleFileChange}
+                        ) : (
+                            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                                <circle cx="36" cy="36" r="27" stroke="#253017" strokeWidth="1.5" />
+                                <circle cx="36" cy="28" r="9" stroke="#253017" strokeWidth="1.5" />
+                                <path
+                                    d="M19 56c3.5-8 10-12 17-12s13.5 4 17 12"
+                                    stroke="#253017"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                />
+                                <circle cx="56" cy="56" r="10" fill="#abd27a" />
+                                <path
+                                    d="M56 51.5v9M51.5 56h9"
+                                    stroke="#fff"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                />
+                            </svg>
+                        )}
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            className={styles.hiddenInput}
+                            onChange={handleFileChange}
+                        />
+                    </div>
+                </div>
+
+                <Input label="Имя" placeholder="Введите ваше имя" value={name} onChange={setName} />
+
+                <div className={styles.row}>
+                    <div className={styles.field}>
+                        <span className={styles.label}>Дата рождения</span>
+                        <button
+                            type="button"
+                            className={`${styles.control} ${isCalendarOpen ? styles.controlOpen : ''}`}
+                            onClick={() => {
+                                setIsCalendarOpen((prev) => !prev)
+                                setOpenDropdown(null)
+                            }}
+                        >
+                            <span className={birthDate ? styles.valueText : styles.placeholder}>
+                                {birthDate || 'дд.мм.гггг'}
+                            </span>
+                            <span className={styles.iconRight} aria-hidden="true">
+                                <svg
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.5"
+                                >
+                                    <rect x="3" y="4" width="18" height="17" rx="3" />
+                                    <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
+                                    <circle cx="8" cy="13" r="1" fill="currentColor" />
+                                    <circle cx="12" cy="13" r="1" fill="currentColor" />
+                                    <circle cx="16" cy="13" r="1" fill="currentColor" />
+                                    <circle cx="8" cy="17" r="1" fill="currentColor" />
+                                    <circle cx="12" cy="17" r="1" fill="currentColor" />
+                                </svg>
+                            </span>
+                        </button>
+
+                        {isCalendarOpen && (
+                            <div className={styles.calendarPopover}>
+                                <Calendar
+                                    value={parseDate(birthDate)}
+                                    onChange={(selectedDate) => {
+                                        if (selectedDate) {
+                                            setBirthDate(formatDate(selectedDate))
+                                        }
+                                        setIsCalendarOpen(false)
+                                    }}
+                                    onCancel={() => setIsCalendarOpen(false)}
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    <div className={styles.field} ref={genderWrapperRef}>
+                        <span className={styles.label}>Пол</span>
+                        <Option
+                            placeholder={initialValues?.gender ?? 'Не указан'}
+                            options={GENDER_OPTIONS}
+                        />
+                    </div>
+                </div>
+
+                <div className={styles.field} ref={cityWrapperRef}>
+                    <span className={styles.label}>Город</span>
+                    <Option
+                        placeholder={initialValues?.city || 'Не указан'}
+                        options={[...cities]}
                     />
                 </div>
-            </div>
-
-            <Input label="Имя" placeholder="Введите ваше имя" value={name} onChange={setName} />
-
-            <div className={styles.row}>
-                <DateBirthField value={birthDate} onChange={setBirthDate} />
 
                 <div className={styles.field}>
-                    <span className={styles.label}>Пол</span>
+                    <span className={styles.label}>Категория навыка, которому хотите научиться</span>
                     <button
                         type="button"
-                        className={`${styles.control} ${openDropdown === 'gender' ? styles.controlOpen : ''}`}
-                        onClick={() => setOpenDropdown((prev) => (prev === 'gender' ? null : 'gender'))}
+                        className={`${styles.control} ${openDropdown === 'category' ? styles.controlOpen : ''}`}
+                        onClick={() => {
+                            setOpenDropdown((prev) => (prev === 'category' ? null : 'category'))
+                            setIsCalendarOpen(false)
+                        }}
                     >
-                        <span className={gender === 'Не указан' ? styles.placeholder : styles.valueText}>
-                            {gender}
+                        <span className={selectedCategoryLabel ? styles.valueText : styles.placeholder}>
+                            {selectedCategoryLabel || 'Выберите категорию'}
                         </span>
                         <span className={styles.iconRight}>
-                            <ChevronIcon open={openDropdown === 'gender'} />
+                            <ChevronIcon open={openDropdown === 'category'} />
                         </span>
                     </button>
 
-                    {openDropdown === 'gender' && (
+                    {openDropdown === 'category' && (
                         <div className={styles.dropdown}>
-                            {GENDER_OPTIONS.map((option) => (
-                                <button
-                                    key={option}
-                                    type="button"
-                                    className={`${styles.option} ${gender === option ? styles.optionSelected : ''}`}
-                                    onClick={() => {
-                                        setGender(option)
-                                        setOpenDropdown(null)
-                                    }}
-                                >
-                                    {option}
-                                </button>
-                            ))}
+                            {categories.map((cat) => {
+                                const checked = categoryIds.includes(cat.id)
+                                return (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        className={styles.option}
+                                        onClick={() => toggleCategory(cat.id)}
+                                    >
+                                        <span className={`${styles.checkbox} ${checked ? styles.checkboxChecked : ''}`}>
+                                            {checked && <CheckIcon />}
+                                        </span>
+                                        <span>{cat.name}</span>
+                                    </button>
+                                )
+                            })}
                         </div>
                     )}
                 </div>
-            </div>
 
-            <div className={styles.field}>
-                <span className={styles.label}>Город</span>
-                <div
-                    className={`${styles.control} ${openDropdown === 'city' ? styles.controlOpen : ''}`}
-                    onClick={() => setOpenDropdown('city')}
-                >
-                    <input
-                        type="text"
-                        className={styles.searchInput}
-                        placeholder="Не указан"
-                        value={cityQuery}
-                        onFocus={() => setOpenDropdown('city')}
-                        onChange={(e) => {
-                            setCityQuery(e.target.value)
-                            setCity(e.target.value)
-                            setOpenDropdown('city')
+                <div className={styles.field}>
+                    <span className={styles.label}>Подкатегория навыка, которому хотите научиться</span>
+                    <button
+                        type="button"
+                        disabled={categoryIds.length === 0}
+                        className={[
+                            styles.control,
+                            openDropdown === 'subcategory' ? styles.controlOpen : '',
+                            categoryIds.length === 0 ? styles.controlDisabled : '',
+                        ]
+                            .filter(Boolean)
+                            .join(' ')}
+                        onClick={() => {
+                            setOpenDropdown((prev) => (prev === 'subcategory' ? null : 'subcategory'))
+                            setIsCalendarOpen(false)
                         }}
-                    />
-                    {cityQuery ? (
-                        <button
-                            type="button"
-                            className={styles.clearBtn}
-                            aria-label="Очистить город"
-                            onClick={(e) => {
-                                e.stopPropagation()
-                                setCity('')
-                                setCityQuery('')
-                            }}
-                        >
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                            >
-                                <path d="M5 5l10 10M15 5 5 15" strokeLinecap="round" />
-                            </svg>
-                        </button>
-                    ) : (
-                        <span className={styles.iconRight}>
-                            <ChevronIcon open={openDropdown === 'city'} />
+                    >
+                        <span className={selectedSubcategoryLabel ? styles.valueText : styles.placeholder}>
+                            {selectedSubcategoryLabel || 'Выберите подкатегорию'}
                         </span>
+                        <span className={styles.iconRight}>
+                            <ChevronIcon open={openDropdown === 'subcategory'} />
+                        </span>
+                    </button>
+
+                    {openDropdown === 'subcategory' && availableSubcategories.length > 0 && (
+                        <div className={styles.dropdown}>
+                            {availableSubcategories.map((sub) => {
+                                const checked = subcategoryIds.includes(sub.id)
+                                return (
+                                    <button
+                                        key={sub.id}
+                                        type="button"
+                                        className={styles.option}
+                                        onClick={() => toggleSubcategory(sub.id)}
+                                    >
+                                        <span className={`${styles.checkbox} ${checked ? styles.checkboxChecked : ''}`}>
+                                            {checked && <CheckIcon />}
+                                        </span>
+                                        <span>{sub.name}</span>
+                                    </button>
+                                )
+                            })}
+                        </div>
                     )}
                 </div>
 
-                {openDropdown === 'city' && (
-                    <div className={styles.dropdown}>
-                        {filteredCities.length > 0 ? (
-                            filteredCities.map((cityItem) => (
-                                <button
-                                    key={cityItem}
-                                    type="button"
-                                    className={`${styles.option} ${city === cityItem ? styles.optionSelected : ''}`}
-                                    onClick={() => {
-                                        setCity(cityItem)
-                                        setCityQuery(cityItem)
-                                        setOpenDropdown(null)
-                                    }}
-                                >
-                                    {cityItem}
-                                </button>
-                            ))
-                        ) : (
-                            <span className={styles.emptyOption}>Город не найден</span>
-                        )}
-                    </div>
-                )}
-            </div>
-
-            <div className={styles.field}>
-                <span className={styles.label}>Категория навыка, которому хотите научиться</span>
-                <button
-                    type="button"
-                    className={`${styles.control} ${openDropdown === 'category' ? styles.controlOpen : ''}`}
-                    onClick={() => setOpenDropdown((prev) => (prev === 'category' ? null : 'category'))}
-                >
-                    <span className={selectedCategoryLabel ? styles.valueText : styles.placeholder}>
-                        {selectedCategoryLabel || 'Выберите категорию'}
-                    </span>
-                    <span className={styles.iconRight}>
-                        <ChevronIcon open={openDropdown === 'category'} />
-                    </span>
-                </button>
-
-                {openDropdown === 'category' && (
-                    <div className={styles.dropdown}>
-                        {categories.map((cat) => {
-                            const checked = categoryIds.includes(cat.id)
-                            return (
-                                <button
-                                    key={cat.id}
-                                    type="button"
-                                    className={styles.option}
-                                    onClick={() => toggleCategory(cat.id)}
-                                >
-                                    <span className={`${styles.checkbox} ${checked ? styles.checkboxChecked : ''}`}>
-                                        {checked && <CheckIcon />}
-                                    </span>
-                                    <span>{cat.name}</span>
-                                </button>
-                            )
-                        })}
-                    </div>
-                )}
-            </div>
-
-            <div className={styles.field}>
-                <span className={styles.label}>Подкатегория навыка, которому хотите научиться</span>
-                <button
-                    type="button"
-                    disabled={categoryIds.length === 0}
-                    className={[
-                        styles.control,
-                        openDropdown === 'subcategory' ? styles.controlOpen : '',
-                        categoryIds.length === 0 ? styles.controlDisabled : '',
-                    ]
-                        .filter(Boolean)
-                        .join(' ')}
-                    onClick={() =>
-                        setOpenDropdown((prev) => (prev === 'subcategory' ? null : 'subcategory'))
-                    }
-                >
-                    <span className={selectedSubcategoryLabel ? styles.valueText : styles.placeholder}>
-                        {selectedSubcategoryLabel || 'Выберите подкатегорию'}
-                    </span>
-                    <span className={styles.iconRight}>
-                        <ChevronIcon open={openDropdown === 'subcategory'} />
-                    </span>
-                </button>
-
-                {openDropdown === 'subcategory' && availableSubcategories.length > 0 && (
-                    <div className={styles.dropdown}>
-                        {availableSubcategories.map((sub) => {
-                            const checked = subcategoryIds.includes(sub.id)
-                            return (
-                                <button
-                                    key={sub.id}
-                                    type="button"
-                                    className={styles.option}
-                                    onClick={() => toggleSubcategory(sub.id)}
-                                >
-                                    <span className={`${styles.checkbox} ${checked ? styles.checkboxChecked : ''}`}>
-                                        {checked && <CheckIcon />}
-                                    </span>
-                                    <span>{sub.name}</span>
-                                </button>
-                            )
-                        })}
-                    </div>
-                )}
-            </div>
-
-            <div className={styles.actions}>
-                <Button variant="secondary" fullWidth onClick={onBack}>
-                    Назад
-                </Button>
-                <Button type="submit" variant="primary" fullWidth>
-                    Продолжить
-                </Button>
-            </div>
-        </form>
+                <div className={styles.actions}>
+                    <Button variant="secondary" fullWidth onClick={onBack}>
+                        Назад
+                    </Button>
+                    <Button type="submit" variant="primary" fullWidth>
+                        Продолжить
+                    </Button>
+                </div>
+            </form>
+        </PlaceForm>
     )
 }
-
