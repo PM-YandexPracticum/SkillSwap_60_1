@@ -1,0 +1,40 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  gap: 76px;
+  background-color: #f9faf7;
+}
+
+.container .header {
+  background-color: inherit;
+}
+
+.containerWithTitle {
+  gap: 0;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  line-height: 28px;
+  font-family: Jost, sans-serif;
+  margin-bottom: 32px;
+}
+
+.cards {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  background-color: inherit;
+  justify-content: center;
+}
+
+.cards > * {
+  width: 556px;
+  max-width: 100%;
+}
+
+.card {
+  padding: 121.5px 60px;
+}
