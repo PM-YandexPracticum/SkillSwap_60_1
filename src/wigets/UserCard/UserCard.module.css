@@ -41,7 +41,6 @@
 }
 
 .extended .name {
-  /* значения из макета: семейство, размер, межстрочник, насыщенность */
   font-family: Jost, sans-serif;
   font-size: var(--font-size-2xl, 24px);
   line-height: 28px;
