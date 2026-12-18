@@ -43,7 +43,6 @@
 
 .input[type='date'] {
   appearance: none;
-  -webkit-appearance: none;
 }
 
 .input::placeholder,
