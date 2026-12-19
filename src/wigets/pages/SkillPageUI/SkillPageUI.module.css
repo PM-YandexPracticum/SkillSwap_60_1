@@ -1,0 +1,69 @@
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-xl) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.mainSection {
+  display: grid;
+  grid-template-columns: 324px 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.authorColumn {
+  min-width: 0;
+}
+
+.skillColumn {
+  min-width: 0;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.topActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.iconButton {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.iconButton:hover {
+  opacity: 0.7;
+}
+
+.similarSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.similarTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  line-height: 117%;
+  color: #253017;
+}
+
+.similarGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
