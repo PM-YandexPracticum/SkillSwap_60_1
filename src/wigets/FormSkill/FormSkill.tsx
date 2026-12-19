@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Input } from '../../shared/ui/Input'
 import { Button } from '../../shared/ui/Button'
+import Option from '../../shared/ui/Option'
 import { useFormSkill } from '../../features/FormSkill'
 import type { FormSkillProps } from './FormSkill.types'
 import styles from './FormSkill.module.css'
-
 
 export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) => {
   const {
@@ -21,6 +21,30 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
   } = useFormSkill(initialValues)
 
   const [isDragging, setIsDragging] = useState(false)
+
+  // Option работает со строками — передаём названия
+  const categoryOptions = categories.map((category) => category.name)
+  const subcategoryOptions = subcategories.map((subcategory) => subcategory.name)
+
+  // В values хранятся id — находим название для отображения в Option
+  const selectedCategoryName =
+    categories.find((category) => category.id === values.category)?.name ?? null
+  const selectedSubcategoryName =
+    subcategories.find((subcategory) => subcategory.id === values.subcategory)?.name ?? null
+
+  const handleCategorySelect = (name: string) => {
+    const category = categories.find((item) => item.name === name)
+    if (category) {
+      handleCategoryChange(category.id)
+    }
+  }
+
+  const handleSubcategorySelect = (name: string) => {
+    const subcategory = subcategories.find((item) => item.name === name)
+    if (subcategory) {
+      handleSubcategoryChange(subcategory.id)
+    }
+  }
 
   return (
     <form
@@ -40,39 +64,25 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
         onChange={handleTitleChange}
       />
 
-      <label className={styles.field}>
+      <div className={styles.field}>
         Категория навыка
-        <select
-          className={styles.select}
-          value={values.category}
-          onChange={(event) => handleCategoryChange(event.target.value)}
-          required
-        >
-          <option value="">Выберите категорию навыка</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <Option
+          placeholder="Выберите категорию навыка"
+          options={categoryOptions}
+          value={selectedCategoryName}
+          onChange={handleCategorySelect}
+        />
+      </div>
 
-      <label className={styles.field}>
+      <div className={styles.field}>
         Подкатегория навыка
-        <select
-          className={styles.select}
-          value={values.subcategory}
-          onChange={(event) => handleSubcategoryChange(event.target.value)}
-          required
-        >
-          <option value="">Выберите подкатегорию навыка</option>
-          {subcategories.map((subcategory) => (
-            <option key={subcategory.id} value={subcategory.id}>
-              {subcategory.name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <Option
+          placeholder="Выберите подкатегорию навыка"
+          options={subcategoryOptions}
+          value={selectedSubcategoryName}
+          onChange={handleSubcategorySelect}
+        />
+      </div>
 
       <label className={styles.field}>
         Описание
