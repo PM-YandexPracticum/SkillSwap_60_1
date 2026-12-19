@@ -33,12 +33,29 @@
   color: var(--color-text);
 }
 
-.actionButton {
-  color: var(--color-text);
-}
-
 .userGroup {
   display: flex;
   gap: var(--space-sm);
   flex-shrink: 0;
+}
+
+.actionButton {
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.userName {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  white-space: nowrap;
 }
