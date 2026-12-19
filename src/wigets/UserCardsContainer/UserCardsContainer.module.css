@@ -1,0 +1,24 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: Jost, sans-serif;
+  font-size: 2rem;
+  line-height: 40px;
+  color: #253017;
+}
+
+.headerButton {
+  min-height: 40px;
+  border-width: 0;
+}
+
+.cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 324px);
+  gap: 24px;
+}

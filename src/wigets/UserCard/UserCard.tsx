@@ -12,6 +12,7 @@ interface SkillTag {
   title: string
   category: string
 }
+export type UserCardVariant = 'compact' | 'extended'
 
 export interface UserCardProps {
   name: string
@@ -24,7 +25,9 @@ export interface UserCardProps {
   isButtonDisabled?: boolean
   isExchangeRequested?: boolean
   onFavoriteClick: () => void
-  onDetailsClick: () => void
+  onDetailsClick?: () => void
+  variant?: UserCardVariant
+  about?: string
 }
 
 const formatAge = (age: number) => {
@@ -76,9 +79,12 @@ export const UserCard = ({
   isExchangeRequested = false,
   onFavoriteClick,
   onDetailsClick,
+  variant = 'compact',
+  about,
 }: UserCardProps) => {
+  const isExtended = variant === 'extended'
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${isExtended ? styles.extended : ''}`}>
       <div className={styles.header}>
         <CircleImage src={avatarUrl} alt={name} size={100} />
         <div className={styles.userInfo}>
@@ -87,33 +93,38 @@ export const UserCard = ({
             {city}, {formatAge(age)}
           </p>
         </div>
-        <button
-          type="button"
-          className={styles.favorite}
-          onClick={onFavoriteClick}
-          aria-pressed={isFavorite}
-          aria-label="Избранное"
-        >
-          <img src={isFavorite ? heartActiveIcon : heartIcon} alt="" width={24} height={24} />
-        </button>
+        {!isExtended && (
+          <button
+            type="button"
+            className={styles.favorite}
+            onClick={onFavoriteClick}
+            aria-pressed={isFavorite}
+            aria-label="Избранное"
+          >
+            <img src={isFavorite ? heartActiveIcon : heartIcon} alt="" width={24} height={24} />
+          </button>
+        )}
       </div>
 
-      {renderSkills(teachingSkills, 'Может научить:')}
-      {renderSkills(learningSkills, 'Хочет научиться:')}
+      {isExtended && about && <p className={styles.about}>{about}</p>}
 
-      <Button
-        variant={isExchangeRequested ? 'secondary' : 'primary'}
-        fullWidth
-        disabled={isButtonDisabled}
-        onClick={onDetailsClick}
-        className={`${styles.button} ${isExchangeRequested ? styles.exchangeRequested : ''}`}
-        icon={
-          isExchangeRequested ? <img src={clockIcon} alt="" width={24} height={24} /> : undefined
-        }
-        iconPosition="left"
-      >
-        {isExchangeRequested ? 'Обмен предложен' : 'Подробнее'}
-      </Button>
+      {renderSkills(teachingSkills, isExtended ? 'Может научить' : 'Может научить:')}
+      {renderSkills(learningSkills, isExtended ? 'Хочет научиться' : 'Хочет научиться:')}
+      {!isExtended && (
+        <Button
+          variant={isExchangeRequested ? 'secondary' : 'primary'}
+          fullWidth
+          disabled={isButtonDisabled}
+          onClick={onDetailsClick}
+          className={`${styles.button} ${isExchangeRequested ? styles.exchangeRequested : ''}`}
+          icon={
+            isExchangeRequested ? <img src={clockIcon} alt="" width={24} height={24} /> : undefined
+          }
+          iconPosition="left"
+        >
+          {isExchangeRequested ? 'Обмен предложен' : 'Подробнее'}
+        </Button>
+      )}
     </article>
   )
 }
