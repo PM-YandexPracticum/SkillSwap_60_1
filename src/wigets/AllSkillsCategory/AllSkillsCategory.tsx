@@ -11,15 +11,6 @@ const CATEGORY_ICONS: Record<string, string> = {
   'health-and-lifestyle': '/images/svg/health.svg',
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  'business-and-career': '#F3E8FF',
-  'creativity-and-art': '#FCE7F3',
-  'foreign-languages': '#FEF3C7',
-  'education-and-development': '#E0F2FE',
-  'home-and-coziness': '#FFEDD5',
-  'health-and-lifestyle': '#DCFCE7',
-};
-
 export const AllSkillsCategory = () => {
   return (
     <div className={styles.window}>
@@ -29,7 +20,6 @@ export const AllSkillsCategory = () => {
             key={category.id}
             iconSrc={CATEGORY_ICONS[category.id]}
             title={category.name}
-            circleColor={CATEGORY_COLORS[category.id]}
             subcategories={category.subcategories.map((sub) => sub.name)}
           />
         ))}
