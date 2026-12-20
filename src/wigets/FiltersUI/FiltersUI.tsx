@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { NavMenu } from '@/shared/ui/NavMenu'
 import type { Category } from '@/shared/ui/Checkbox'
-import styles from './Filters.module.css'
+import styles from './FiltersUI.module.css'
+import CrossIcon from '../../shared/image/Cross.svg'
 export type FilterMode = 'all' | 'wantToLearn' | 'canTeach'
 export type Gender = 'Мужской' | 'Женский'
-import CrossIcon from '../../shared/image/Cross.svg'
 
 export interface FiltersState {
   mode: FilterMode
@@ -48,7 +48,7 @@ const GENDER_ITEMS = [
   { id: 'Женский', name: 'Женский' },
 ]
 
-export const Filters = ({
+export const FiltersUI = ({
   skillItems,
   allSkillItems,
   skillIds,
