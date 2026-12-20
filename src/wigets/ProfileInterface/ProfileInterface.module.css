@@ -40,23 +40,21 @@
   gap: var(--space-lg);
 }
 
+.fieldsInRow > .fieldWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
 .fieldWrapper {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.birthDateField {
-  position: relative;
-}
-
-.calendarPopup {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 1;
-  width: max-content;
-  background-color: var(--color-bg);
+.fieldWrapper > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .aboutField {
@@ -78,6 +76,8 @@
 }
 
 .aboutTextarea {
+  flex: 1;
+  min-width: 0;
   border: none;
   color: inherit;
   font: inherit;
@@ -106,7 +106,7 @@
   bottom: 0;
   border-radius: 50%;
   padding: var(--space-md);
-  background-color: #DEEBC5;
+  background-color: #deebc5;
 }
 
 .galleryEditWrapper > svg {
