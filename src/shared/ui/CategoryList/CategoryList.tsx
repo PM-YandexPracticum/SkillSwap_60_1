@@ -1,22 +1,24 @@
-import styles from './CategoryList.module.css'
+import styles from './CategoryList.module.css';
 
 interface CategoryListProps {
   iconSrc: string;
   title: string;
-  circleColor: string;
   subcategories: string[];
 }
 
-export const CategoryList = ({ title, subcategories, iconSrc, circleColor }: CategoryListProps) => {
+export const CategoryList = ({
+  title,
+  subcategories,
+  iconSrc,
+}: CategoryListProps) => {
   return (
     <div className={styles.container}>
-      <div className={styles.iconCircle} style={{ backgroundColor: circleColor }}>
-        <span
-          className={styles.icon}
-          style={{ maskImage: `url("${iconSrc}")`, WebkitMaskImage: `url("${iconSrc}")` }}
-          aria-hidden="true"
-        />
-      </div>
+      <img
+        src={iconSrc}
+        alt=""
+        aria-hidden="true"
+        className={styles.icon}
+      />
       <div className={styles.content}>
         <h2 className={styles.title}>{title}</h2>
         <ul className={styles.list}>
@@ -28,5 +30,5 @@ export const CategoryList = ({ title, subcategories, iconSrc, circleColor }: Cat
         </ul>
       </div>
     </div>
-  )
-}
+  );
+};

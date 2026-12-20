@@ -1,0 +1,23 @@
+.window {
+  width: 960px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 64px;
+}
+
+@media (width <= 768px) {
+  .window {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+}

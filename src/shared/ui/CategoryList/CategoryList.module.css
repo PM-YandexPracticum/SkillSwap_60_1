@@ -3,24 +3,11 @@
   gap: 12px;
 }
 
-.iconCircle {
+.icon {
   width: 40px;
   height: 40px;
-  padding: 8px;
-  border-radius: 100px;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
-  background-color: var(--color-text);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
+  object-fit: contain;
 }
 
 .content {
@@ -33,7 +20,6 @@
   font-family: Jost, var(--font-sans);
   line-height: 28px;
   font-weight: 500;
-  letter-spacing: -1.1%;
 }
 
 .list {
@@ -46,5 +32,4 @@
 .item {
   font-family: Roboto, var(--font-sans);
   font-weight: 400;
-  letter-spacing: 2%;
 }
