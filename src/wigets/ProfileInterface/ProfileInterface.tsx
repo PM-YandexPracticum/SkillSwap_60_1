@@ -1,20 +1,35 @@
-import { Input } from '@/shared/ui/Input';
-import { User } from '@/shared/types';
-import { CircleImage } from '@/shared/ui/CircleImage';
-import LogoIcon from '/public/images/svg/Logo.svg?url';
-import styles from './ProfileInterface.module.css';
-import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/shared/ui/Button';
-import GalleryEdit from '/public/images/svg/gallery-edit.svg?react';
-import Option from '@/shared/ui/Option';
-import { Calendar } from '@/shared/ui/Calendar';
-import EditIcon from '/public/images/svg/edit.svg?react';
+import { Input } from '@/shared/ui/Input'
+import type { User } from '@/shared/types'
+import { CircleImage } from '@/shared/ui/CircleImage'
+import LogoIcon from '@/shared/image/Logo.svg'
+import styles from './ProfileInterface.module.css'
+import { useState, type FormEvent } from 'react'
+import { Button } from '@/shared/ui/Button'
+import GalleryEdit from './icons/gallery-edit.svg?react'
+import EditIcon from './icons/edit.svg?react'
+import Option from '@/shared/ui/Option'
 
-interface ProfileInterfaceProps {
-  user: User
+export type ProfileFormData = Pick<
+  User,
+  'email' | 'name' | 'birthDate' | 'gender' | 'city' | 'about'
+>
+
+export interface ProfileInterfaceProps {
+  user: ProfileFormData & Pick<User, 'avatarUrl'>
+  genderOptions: {
+    value: User['gender']
+    label: string
+  }[]
+  cityOptions: string[]
+  onSave: (data: ProfileFormData) => void
 }
 
-export const ProfileInterface = ({ user }: ProfileInterfaceProps) => {
+export const ProfileInterface = ({
+  user,
+  genderOptions,
+  cityOptions,
+  onSave,
+}: ProfileInterfaceProps) => {
   const userInfoState = {
     email: user.email,
     name: user.name,
@@ -23,39 +38,22 @@ export const ProfileInterface = ({ user }: ProfileInterfaceProps) => {
     city: user.city,
     about: user.about,
   }
-  type userInfoStateType = typeof userInfoState;
-  const [formState, setFormState] = useState<userInfoStateType>(userInfoState);
+  type userInfoStateType = typeof userInfoState
+  const [formState, setFormState] = useState<userInfoStateType>(userInfoState)
   const handleFieldChange =
     <K extends keyof userInfoStateType>(field: K) =>
     (value: userInfoStateType[K]): void => {
       setFormState((prevState) => ({ ...prevState, [field]: value }))
-    };
-  const [day, month, year] = formState.birthDate.split('.').map(Number);
-  const birthDate = new Date(year, month - 1, day);
-  const calendarDate =
-    birthDate.toLocaleDateString('ru-RU') === formState.birthDate ? birthDate : undefined;
-
-  const [isPasswordEditing, setIsPasswordEditing] = useState(false);
-
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const birthDateFieldRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!isCalendarOpen) return;
-    const closeIfOutside = (event: Event) => {
-      if (event.target instanceof Node && !birthDateFieldRef.current?.contains(event.target)) {
-        setIsCalendarOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', closeIfOutside);
-    document.addEventListener('focusin', closeIfOutside);
-    return () => {
-      document.removeEventListener('pointerdown', closeIfOutside);
-      document.removeEventListener('focusin', closeIfOutside);
     }
-  }, [isCalendarOpen]);
+
+  const [isPasswordEditing, setIsPasswordEditing] = useState(false)
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    onSave(formState)
+  }
 
   return (
-    <form className={styles.userInfo}>
+    <form className={styles.userInfo} onSubmit={handleSubmit}>
       <div className={styles.fields}>
         <div className={styles.authData}>
           <Input
@@ -89,43 +87,43 @@ export const ProfileInterface = ({ user }: ProfileInterfaceProps) => {
         </div>
         <Input value={formState.name} onChange={handleFieldChange('name')} label="Имя" />
         <div className={styles.fieldsInRow}>
-          <div
-            ref={birthDateFieldRef}
-            className={`${styles.fieldWrapper} ${styles.birthDateField}`}
-            onFocus={() => setIsCalendarOpen(true)}
-          >
+          <div className={styles.fieldWrapper}>
             <Input
+              type="date"
               value={formState.birthDate}
               onChange={handleFieldChange('birthDate')}
               label="Дата рождения"
             />
-            {isCalendarOpen && (
-              <div className={styles.calendarPopup}>
-                <Calendar
-                  key={calendarDate?.getTime() ?? 'empty'}
-                  value={calendarDate}
-                  onChange={(date) => {
-                    if (date) {
-                      handleFieldChange('birthDate')(date.toLocaleDateString('ru-RU'))
-                    }
-                    setIsCalendarOpen(false)
-                  }}
-                  onCancel={() => setIsCalendarOpen(false)}
-                />
-              </div>
-            )}
           </div>
           <div className={styles.fieldWrapper}>
             <label>
               Пол
-              <Option placeholder="Пол" options={['Женский', 'Мужской']} />
+              <Option
+                placeholder="Пол"
+                options={genderOptions.map((option) => option.label)}
+                value={
+                  genderOptions.find((option) => option.value === formState.gender)?.label ?? null
+                }
+                onChange={(label) => {
+                  const selected = genderOptions.find((option) => option.label === label)
+
+                  if (selected) {
+                    handleFieldChange('gender')(selected.value)
+                  }
+                }}
+              />
             </label>
           </div>
         </div>
         <div className={styles.fieldWrapper}>
           <label>
             Город
-            <Option placeholder="Город" options={['Москва', 'Санкт-Петербург', 'и другие']} />
+            <Option
+              placeholder="Город"
+              options={cityOptions}
+              value={formState.city || null}
+              onChange={handleFieldChange('city')}
+            />
           </label>
         </div>
         <label className={styles.fieldWrapper}>
