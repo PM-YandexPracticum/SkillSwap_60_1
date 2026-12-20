@@ -10,6 +10,7 @@ export interface InputProps {
   value: string
   onChange: (value: string) => void
   error?: string
+  invalid?: boolean
   helperText?: string
   disabled?: boolean
   id?: string
@@ -32,6 +33,7 @@ export const Input = ({
   onClick,
   autoComplete,
   id,
+  invalid = false,
   ...inputProps
 }: InputProps) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
@@ -39,6 +41,7 @@ export const Input = ({
   const inputId = id || generatedId
   const descriptionId = `${inputId}-description`
   const description = error || helperText
+  const isInvalid = invalid || Boolean(error)
   const isPassword = type === 'password'
 
   return (
@@ -74,9 +77,9 @@ export const Input = ({
           onClick={onClick}
           autoComplete={autoComplete}
           disabled={disabled}
-          aria-invalid={Boolean(error)}
+          aria-invalid={isInvalid}
           aria-describedby={description ? descriptionId : undefined}
-          className={`${styles.input} ${error ? styles.error : ''}`}
+          className={`${styles.input} ${isInvalid ? styles.error : ''}`}
         />
         {type === 'date' && (
           <img
