@@ -13,6 +13,7 @@ export interface LoginFormProps {
   showRegisterLink: boolean
   showTitle: boolean
   registerLink?: ReactNode
+  credentialsError?: string
 }
 
 export const LoginForm = ({
@@ -22,6 +23,7 @@ export const LoginForm = ({
   showRegisterLink,
   showTitle,
   registerLink,
+  credentialsError,
 }: LoginFormProps) => {
   return (
     <div
@@ -33,6 +35,7 @@ export const LoginForm = ({
         <PlaceForm className={styles.card}>
           <AuthForm
             onSubmit={onSubmit}
+            credentialsError={credentialsError}
             bottomContent={showRegisterLink ? registerLink : undefined}
           />
         </PlaceForm>

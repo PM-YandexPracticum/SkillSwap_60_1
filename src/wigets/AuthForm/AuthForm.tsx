@@ -11,6 +11,7 @@ export interface AuthFormProps {
   passwordHelperText?: string
   emailError?: string
   passwordError?: string
+  credentialsError?: string
   bottomContent?: ReactNode
   onSubmit?: (data: { email: string; password: string }) => void
 }
@@ -21,6 +22,7 @@ export const AuthForm = ({
   passwordHelperText,
   emailError,
   passwordError,
+  credentialsError,
   bottomContent,
   onSubmit,
 }: AuthFormProps) => {
@@ -67,6 +69,7 @@ export const AuthForm = ({
           label="Email"
           placeholder="Введите email"
           error={emailError}
+          invalid={Boolean(credentialsError)}
           value={email}
           onChange={setEmail}
         />
@@ -77,7 +80,7 @@ export const AuthForm = ({
           label="Пароль"
           placeholder={passwordPlaceholder}
           helperText={passwordHelperText}
-          error={passwordError}
+          error={credentialsError || passwordError}
           value={password}
           onChange={setPassword}
         />
