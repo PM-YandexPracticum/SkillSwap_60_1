@@ -131,3 +131,16 @@
 .card .exchangeRequested {
   background-color: #fff;
 }
+
+.favorite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.likesCount {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
