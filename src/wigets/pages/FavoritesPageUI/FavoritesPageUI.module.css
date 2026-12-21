@@ -1,0 +1,24 @@
+.content {
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: 24px;
+  padding: 0 36px;
+  align-items: start;
+  margin: 20px 0;
+}
+
+.filters {
+  background-color: var(--color-bg, #fff);
+  border-radius: 12px;
+}
+
+.cardsList {
+  min-width: 0;
+}
+
+.emptyMessage {
+  padding: 48px 24px;
+  text-align: center;
+  background: #f9fafb;
+  border-radius: 12px;
+}
