@@ -1,0 +1,110 @@
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f9faf7;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-lg) 36px var(--space-2xl);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.progressBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stepTitle {
+  color: #253017;
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.progressBar {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.segment {
+  width: 60px;
+  height: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+}
+
+.segmentActive {
+  background-color: #abd27a;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: 1136px;
+}
+
+.rightCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.illustration {
+  width: 240px;
+  height: 240px;
+  object-fit: contain;
+}
+
+.infoTitle {
+  color: #253017;
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.infoText {
+  max-width: 380px;
+  color: #253017;
+  font-size: var(--font-size-base);
+}
+
+@media (width <= 768px) {
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formWrapper {
+  width: 100%;
+  padding: clamp(24px, 4vw, 50px) clamp(20px, 5vw, 60px);
+}
