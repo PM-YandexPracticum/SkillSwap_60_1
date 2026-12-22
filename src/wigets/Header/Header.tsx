@@ -6,22 +6,14 @@ import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
 import { Modal } from '@/shared/ui/Modal';
-import { CategoryList } from '@/shared/ui/CategoryList';
-import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants';
+import { AllSkillsCategory } from '@/wigets/AllSkillsCategory';
+import { ModalInteractions } from '@/wigets/ModalInteractions';
+import { ROUTES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
 import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
 import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react';
 import HeartActiveIcon from '@/wigets/UserCard/icons/heart-active.svg?react';
 import styles from './Header.module.css';
-
-const CATEGORY_ICONS: Record<string, string> = {
-  'business-and-career': '/images/svg/busines.svg',
-  'creativity-and-art': '/images/svg/art.svg',
-  'foreign-languages': '/images/svg/foreign.svg',
-  'education-and-development': '/images/svg/education.svg',
-  'home-and-coziness': '/images/svg/home.svg',
-  'health-and-lifestyle': '/images/svg/health.svg',
-};
 
 interface HeaderProps {
   isAuth?: boolean;
@@ -29,6 +21,8 @@ interface HeaderProps {
   userAvatar?: string;
   favoritesUrl?: string;
   isHeartActive?: boolean;
+  onProfileClick?: () => void;
+  onLogout?: () => void;
 }
 
 export const Header = ({
@@ -37,10 +31,22 @@ export const Header = ({
   userAvatar = '',
   favoritesUrl = '/favorites',
   isHeartActive = false,
+  onProfileClick,
+  onLogout,
 }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
+  const handleProfileSelect = () => {
+    setIsProfileOpen(false);
+    onProfileClick?.();
+  };
+
+  const handleLogoutSelect = () => {
+    setIsProfileOpen(false);
+    onLogout?.();
+  };
   return (
     <header className={styles.header}>
       <div className={styles.headerContainer}>
@@ -95,10 +101,15 @@ export const Header = ({
             )}
           </div>
           {isAuth ? (
-            <div className={styles.userProfile}>
+            <button
+              type="button"
+              className={styles.userProfile}
+              onClick={() => setIsProfileOpen((open) => !open)}
+              aria-expanded={isProfileOpen}
+            >
               <span className={styles.userName}>{userName}</span>
               <CircleImage src={userAvatar} alt={userName} size={48} />
-            </div>
+            </button>
           ) : (
             <div className={styles.userGroup}>
               <Button variant={'secondary'} to={ROUTES.LOGIN}>
@@ -116,16 +127,19 @@ export const Header = ({
         onClose={() => setIsSkillsOpen(false)}
         className={styles.skillsModal}
       >
-        <div className={styles.categoriesGrid}>
-          {SKILL_CATEGORIES.map((category) => (
-            <CategoryList
-              key={category.id}
-              iconSrc={CATEGORY_ICONS[category.id] ?? ''}
-              title={category.name}
-              subcategories={category.subcategories.map((sub) => sub.name)}
-            />
-          ))}
-        </div>
+        <AllSkillsCategory />
+      </Modal>
+
+      <Modal
+        variant="popover"
+        isOpen={isProfileOpen}
+        onClose={() => setIsProfileOpen(false)}
+        className={styles.profileModal}
+      >
+        <ModalInteractions
+          onProfileClick={handleProfileSelect}
+          onLogout={handleLogoutSelect}
+        />
       </Modal>
     </header>
   );
