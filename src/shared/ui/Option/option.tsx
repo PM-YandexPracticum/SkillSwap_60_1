@@ -6,12 +6,14 @@ import cross from './assets/cross.svg'
 
 export interface OptionProps {
   placeholder: string
-  options: string[]
+  options: readonly string[]
   value: string | null
   onChange: (value: string) => void
+  label?: string
+  disabled?: boolean
 }
 
-function Option({ placeholder, options, value, onChange }: OptionProps) {
+function Option({ placeholder, options, value, onChange, label, disabled = false }: OptionProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
 
@@ -37,6 +39,7 @@ function Option({ placeholder, options, value, onChange }: OptionProps) {
   )
 
   const toggleDropdown = () => {
+    if (disabled) return
     setIsOpen((prev) => !prev)
     setSearch('')
   }
@@ -49,13 +52,19 @@ function Option({ placeholder, options, value, onChange }: OptionProps) {
 
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
-      <div className={`${styles.inputWrapper} ${isOpen ? styles.dropdownOpen : ''}`}>
+      {label && <span className={styles.label}>{label}</span>}
+      <div
+        className={`${styles.inputWrapper} ${isOpen ? styles.dropdownOpen : ''} ${
+          disabled ? styles.disabled : ''
+        }`}
+      >
         <input
           className={styles.input}
-          placeholder={isOpen && value ? value : placeholder}
+          placeholder={value ?? placeholder}
           value={isOpen ? search : (value ?? '')}
           readOnly={!isOpen}
-          onClick={() => !isOpen && toggleDropdown()}
+          disabled={disabled}
+          onClick={toggleDropdown}
           onChange={(event) => setSearch(event.target.value)}
         />
 
@@ -75,11 +84,17 @@ function Option({ placeholder, options, value, onChange }: OptionProps) {
 
       {isOpen && (
         <ul className={styles.options}>
-          {filteredOptions.map((option) => (
-            <li className={styles.option} key={option} onClick={() => handleSelect(option)}>
-              {option}
+          {filteredOptions.length === 0 ? (
+            <li className={styles.emptyOption} aria-disabled="true">
+              Ничего не найдено
             </li>
-          ))}
+          ) : (
+            filteredOptions.map((option) => (
+              <li className={styles.option} key={option} onClick={() => handleSelect(option)}>
+                {option}
+              </li>
+            ))
+          )}
         </ul>
       )}
     </div>

@@ -1,7 +1,6 @@
 import type React from 'react'
 import { useState, useId } from 'react'
 import styles from './Input.module.css'
-import calendar from '../../image/Calendar.svg'
 
 export interface InputProps {
   type?: 'text' | 'email' | 'password' | 'search' | 'date'
@@ -18,8 +17,11 @@ export interface InputProps {
   readOnly?: boolean
   onClick?: (event: React.MouseEvent<HTMLInputElement>) => void
   autoComplete?: string
-
+  min?: string
+  max?: string
 }
+
+const CALENDAR_ICON_URL = '/images/svg/Calendar.svg'
 
 export const Input = ({
   type = 'text',
@@ -34,6 +36,8 @@ export const Input = ({
   autoComplete,
   id,
   invalid = false,
+  min,
+  max,
   ...inputProps
 }: InputProps) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
@@ -77,13 +81,15 @@ export const Input = ({
           onClick={onClick}
           autoComplete={autoComplete}
           disabled={disabled}
+          min={min}
+          max={max}
           aria-invalid={isInvalid}
           aria-describedby={description ? descriptionId : undefined}
           className={`${styles.input} ${isInvalid ? styles.error : ''}`}
         />
         {type === 'date' && (
           <img
-            src={calendar}
+            src={CALENDAR_ICON_URL}
             alt="календарь"
             className={styles.calendarIcon}
             aria-hidden="true"
