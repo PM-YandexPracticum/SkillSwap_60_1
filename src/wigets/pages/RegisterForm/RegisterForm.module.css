@@ -27,7 +27,7 @@
   margin-block: var(--space-sm) 4px;
 }
 
-.panel [id$='-description'] {
+.panel :has(> * > input[name='password'][aria-invalid='false']) > [id$='-description'] {
   color: inherit;
   line-height: 13px;
 }
