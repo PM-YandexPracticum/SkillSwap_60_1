@@ -28,6 +28,7 @@ export interface UserCardProps {
   onDetailsClick?: () => void
   variant?: UserCardVariant
   about?: string
+  likesCount?: number
 }
 
 const formatAge = (age: number) => {
@@ -75,6 +76,7 @@ export const UserCard = ({
   teachingSkills,
   learningSkills,
   isFavorite,
+  likesCount = 0,
   isButtonDisabled = false,
   isExchangeRequested = false,
   onFavoriteClick,
@@ -101,6 +103,9 @@ export const UserCard = ({
             aria-pressed={isFavorite}
             aria-label="Избранное"
           >
+            {likesCount > 0 && (
+              <span className={styles.likesCount}>{likesCount}</span>
+            )}
             <img src={isFavorite ? heartActiveIcon : heartIcon} alt="" width={24} height={24} />
           </button>
         )}

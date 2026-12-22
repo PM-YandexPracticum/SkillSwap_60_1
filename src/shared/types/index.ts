@@ -27,6 +27,7 @@ export interface User {
   avatarUrl: string | null
   likesCount: number
   createdAt: string
+  likedUserIds: string[]
 }
 
 // ─── Request ─────────────────────────────────────────────

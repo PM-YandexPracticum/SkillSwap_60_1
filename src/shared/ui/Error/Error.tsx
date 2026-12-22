@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../lib/constants';
 import { Button } from '../Button';
 import styles from './Error.module.css';
@@ -10,14 +9,9 @@ export interface ErrorProps {
 }
 
 export const Error = ({ imageSrc, title, description }: ErrorProps) => {
-  const navigate = useNavigate();
 
   const handleReportError = () => {
     console.log('Сообщить об ошибке: кнопка-заглушка');
-  };
-
-  const handleGoHome = () => {
-    navigate(ROUTES.HOME);
   };
 
   return (
@@ -30,19 +24,13 @@ export const Error = ({ imageSrc, title, description }: ErrorProps) => {
       </div>
 
       <div className={styles.actions}>
-        <Button 
-          variant="secondary" 
-          onClick={handleReportError}
-        >
+        <Button variant="secondary" onClick={handleReportError} fullWidth>
           Сообщить об ошибке
         </Button>
-        <Button 
-          variant="primary" 
-          onClick={handleGoHome}
-        >
+        <Button variant="primary" to={ROUTES.HOME} fullWidth>
           На главную
         </Button>
       </div>
     </div>
-  );
+  )
 };

@@ -11,6 +11,7 @@ import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
 import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
 import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react';
+import HeartActiveIcon from '@/wigets/UserCard/icons/heart-active.svg?react';
 import styles from './Header.module.css';
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -27,6 +28,7 @@ interface HeaderProps {
   userName?: string;
   userAvatar?: string;
   favoritesUrl?: string;
+  isHeartActive?: boolean;
 }
 
 export const Header = ({
@@ -34,6 +36,7 @@ export const Header = ({
   userName = '',
   userAvatar = '',
   favoritesUrl = '/favorites',
+  isHeartActive = false,
 }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
@@ -63,7 +66,7 @@ export const Header = ({
               type="button"
               className={styles.actionButton}
               aria-label="Включить темную тему"
-              onClick={() => {}}
+              onClick={() => { }}
             >
               <MoonIcon width={24} height={24} aria-hidden />
             </button>
@@ -73,7 +76,7 @@ export const Header = ({
                   type="button"
                   className={styles.actionButton}
                   aria-label="Уведомления"
-                  onClick={() => {}}
+                  onClick={() => { }}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
                 </button>
@@ -82,7 +85,11 @@ export const Header = ({
                   className={styles.actionButton}
                   aria-label="Избранное"
                 >
-                  <HeartIcon width={24} height={24} aria-hidden />
+                  {isHeartActive ? (
+                    <HeartActiveIcon width={24} height={24} aria-hidden />
+                  ) : (
+                    <HeartIcon width={24} height={24} aria-hidden />
+                  )}
                 </Link>
               </>
             )}
