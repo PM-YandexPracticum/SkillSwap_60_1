@@ -1,21 +1,23 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Logo } from '@/shared/ui/Logo';
-import { NavMenu } from '@/shared/ui/NavMenu/NavMenu';
-import { Input } from '@/shared/ui/Input';
-import { Button } from '@/shared/ui/Button';
-import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
-import { ROUTES } from '@/shared/lib/constants';
-import MoonIcon from './moon.svg?react';
-import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
-import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react';
-import styles from './Header.module.css';
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Logo } from '@/shared/ui/Logo'
+import { NavMenu } from '@/shared/ui/NavMenu/NavMenu'
+import { Input } from '@/shared/ui/Input'
+import { Button } from '@/shared/ui/Button'
+import { CircleImage } from '@/shared/ui/CircleImage/CircleImage'
+import { ROUTES } from '@/shared/lib/constants'
+import MoonIcon from './moon.svg?react'
+import BellIcon from '@/shared/image/Bell-in-Header.svg?react'
+import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react'
+import HeartActiveIcon from '@/wigets/UserCard/icons/heart-active.svg?react'
+import styles from './Header.module.css'
 
 interface HeaderProps {
-  isAuth?: boolean;
-  userName?: string;
-  userAvatar?: string;
-  favoritesUrl?: string;
+  isAuth?: boolean
+  userName?: string
+  userAvatar?: string
+  favoritesUrl?: string
+  isHeartActive?: boolean
 }
 
 export const Header = ({
@@ -23,9 +25,10 @@ export const Header = ({
   userName = '',
   userAvatar = '',
   favoritesUrl = '/favorites',
+  isHeartActive = false,
 }: HeaderProps) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('')
+  const [isSkillsOpen, setIsSkillsOpen] = useState(false)
   return (
     <header className={styles.header}>
       <div className={styles.headerContainer}>
@@ -51,7 +54,7 @@ export const Header = ({
               type="button"
               className={styles.actionButton}
               aria-label="Включить темную тему"
-              onClick={() => { }}
+              onClick={() => {}}
             >
               <MoonIcon width={24} height={24} aria-hidden />
             </button>
@@ -61,16 +64,16 @@ export const Header = ({
                   type="button"
                   className={styles.actionButton}
                   aria-label="Уведомления"
-                  onClick={() => { }}
+                  onClick={() => {}}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
                 </button>
-                <Link
-                  to={favoritesUrl}
-                  className={styles.actionButton}
-                  aria-label="Избранное"
-                >
-                  <HeartIcon width={24} height={24} aria-hidden />
+                <Link to={favoritesUrl} className={styles.actionButton} aria-label="Избранное">
+                  {isHeartActive ? (
+                    <HeartActiveIcon width={24} height={24} aria-hidden />
+                  ) : (
+                    <HeartIcon width={24} height={24} aria-hidden />
+                  )}
                 </Link>
               </>
             )}
@@ -91,5 +94,5 @@ export const Header = ({
         </div>
       </div>
     </header>
-  );
-};
+  )
+}

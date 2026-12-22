@@ -11,6 +11,7 @@ export interface UserState {
   isAuth: boolean
   isLoading: boolean
   error: string | null
+  likedUsersId: string[]
 }
 
 const initialState: UserState = {
@@ -20,6 +21,7 @@ const initialState: UserState = {
   isAuth: false,
   isLoading: false,
   error: null,
+  likedUsersId:[]
 }
 
 // Получение данных пользователя по ID
@@ -82,8 +84,11 @@ const userSlice = createSlice({
       state.currentUser = null
       state.isAuth = false
       state.error = null
+      state.likedUsersId = []
       localStorage.removeItem(STORAGE_KEY)
     },
+
+
 
     // Проверка авторизации при старте приложения
     checkAuth: (state) => {
@@ -127,6 +132,15 @@ const userSlice = createSlice({
         state.currentUser.likesCount -= 1
       }
     },
+
+    toggleLikedUsers: (state, action:PayloadAction<string>) => {
+      if (state.likedUsersId.includes(action.payload)) {
+        state.likedUsersId = state.likedUsersId.filter((id: string) => id !== action.payload)
+      } else {
+        state.likedUsersId.push(action.payload)
+      }
+
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -157,7 +171,7 @@ const userSlice = createSlice({
   },
 })
 
-export const { login, register, logout, checkAuth, updateUser, incrementLikes, decrementLikes } =
+export const { login, register, logout, checkAuth, updateUser, incrementLikes, decrementLikes, toggleLikedUsers } =
   userSlice.actions
 
 export default userSlice.reducer
