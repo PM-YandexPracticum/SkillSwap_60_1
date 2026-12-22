@@ -5,11 +5,22 @@ import { NavMenu } from '@/shared/ui/NavMenu/NavMenu';
 import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
-import { ROUTES } from '@/shared/lib/constants';
+import { Modal } from '@/shared/ui/Modal';
+import { CategoryList } from '@/shared/ui/CategoryList';
+import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
 import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
 import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react';
 import styles from './Header.module.css';
+
+const CATEGORY_ICONS: Record<string, string> = {
+  'business-and-career': '/images/svg/busines.svg',
+  'creativity-and-art': '/images/svg/art.svg',
+  'foreign-languages': '/images/svg/foreign.svg',
+  'education-and-development': '/images/svg/education.svg',
+  'home-and-coziness': '/images/svg/home.svg',
+  'health-and-lifestyle': '/images/svg/health.svg',
+};
 
 interface HeaderProps {
   isAuth?: boolean;
@@ -26,14 +37,15 @@ export const Header = ({
 }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+
   return (
     <header className={styles.header}>
       <div className={styles.headerContainer}>
         <Logo />
         <nav className={styles.navigation}>
-          <NavMenu text={'О проекте'} to={ROUTES.HOME} />
+          <NavMenu text="О проекте" to={ROUTES.HOME} />
           <NavMenu
-            text={'Все навыки'}
+            text="Все навыки"
             hasArrow
             isOpen={isSkillsOpen}
             onClick={() => setIsSkillsOpen((open) => !open)}
@@ -42,8 +54,8 @@ export const Header = ({
         <Input
           value={searchQuery}
           onChange={setSearchQuery}
-          type={'search'}
-          placeholder={'Искать навык'}
+          type="search"
+          placeholder="Искать навык"
         />
         <div className={styles.actionContainer}>
           <div className={styles.actions}>
@@ -51,7 +63,7 @@ export const Header = ({
               type="button"
               className={styles.actionButton}
               aria-label="Включить темную тему"
-              onClick={() => { }}
+              onClick={() => {}}
             >
               <MoonIcon width={24} height={24} aria-hidden />
             </button>
@@ -61,7 +73,7 @@ export const Header = ({
                   type="button"
                   className={styles.actionButton}
                   aria-label="Уведомления"
-                  onClick={() => { }}
+                  onClick={() => {}}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
                 </button>
@@ -90,6 +102,24 @@ export const Header = ({
           )}
         </div>
       </div>
+
+      <Modal
+        variant="popover"
+        isOpen={isSkillsOpen}
+        onClose={() => setIsSkillsOpen(false)}
+        className={styles.skillsModal}
+      >
+        <div className={styles.categoriesGrid}>
+          {SKILL_CATEGORIES.map((category) => (
+            <CategoryList
+              key={category.id}
+              iconSrc={CATEGORY_ICONS[category.id] ?? ''}
+              title={category.name}
+              subcategories={category.subcategories.map((sub) => sub.name)}
+            />
+          ))}
+        </div>
+      </Modal>
     </header>
   );
 };
