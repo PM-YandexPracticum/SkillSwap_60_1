@@ -1,10 +1,8 @@
-// TODO: реализовать страницу SkillPage
+import { AllSkillPage } from '@/wigets/pages/AllSkillPage'
+import { SKILL_CATEGORIES } from '@/shared/lib/constants'
 
-export default function SkillPage() {
-  return (
-    <main>
-      <h1>SkillPage</h1>
-      <p>Страница в разработке</p>
-    </main>
-  )
+const AllSkillsPage = () => {
+  return <AllSkillPage categories={SKILL_CATEGORIES} />
 }
+
+export default AllSkillsPage
