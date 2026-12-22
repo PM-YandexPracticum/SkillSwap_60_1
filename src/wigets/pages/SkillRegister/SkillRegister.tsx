@@ -4,7 +4,7 @@ import { PlaceForm } from '@/shared/ui/PlaceForm'
 import { Step } from '@/shared/ui/Step'
 import { FormSkill, type FormSkillProps } from '@/wigets/FormSkill'
 import styles from './SkillRegister.module.css'
-import illustration from './assets/school-board.svg'
+import illustration from '/images/svg/SchoolBoard.svg'
 
 export type SkillRegisterProps = FormSkillProps
 
@@ -13,7 +13,6 @@ export const SkillRegister = (formProps: SkillRegisterProps) => {
     <div className={styles.page}>
       <div className={styles.container}>
         <HeaderAuth />
-
         <main className={styles.main}>
           <Step step={3} />
           <div className={styles.cards}>
@@ -22,7 +21,6 @@ export const SkillRegister = (formProps: SkillRegisterProps) => {
                 <FormSkill {...formProps} />
               </div>
             </PlaceForm>
-
             <ImageForm
               image={illustration}
               title="Укажите, чем вы готовы поделиться"
