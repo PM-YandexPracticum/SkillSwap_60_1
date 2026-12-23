@@ -105,7 +105,7 @@ export default function FavoritesPage() {
   const currentUser = authUser ? users.find((u) => u.id === authUser.id) : null
 
   return (
-    <main>
+    <>
       <FavoritesPageUI
         users={cardItems}
         filters={filters}
@@ -115,6 +115,6 @@ export default function FavoritesPage() {
         userAvatar={currentUser?.avatarUrl ?? ''}
         favoritesUrl="/favorites"
       />
-    </main>
+    </>
   )
 }
