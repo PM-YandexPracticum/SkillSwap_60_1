@@ -13,6 +13,7 @@ export const LOCAL_STORAGE_KEYS = {
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
+  REGISTRATION_DRAFT: 'skillswap_registration_draft',
 } as const
 
 export interface SkillSubcategory {
@@ -145,5 +146,5 @@ export const CATEGORY_TAG_COLORS: Record<string, { bg: string; text: string }> =
   'education-and-development': { bg: '#f3e8ff', text: '#6b21a8' },
   'home-and-coziness': { bg: '#ffedd5', text: '#9a3412' },
   'health-and-lifestyle': { bg: '#dcfce7', text: '#166534' },
-  'default': { bg: '#f3f4f6', text: '#374151' },
-};
+  default: { bg: '#f3f4f6', text: '#374151' },
+}
