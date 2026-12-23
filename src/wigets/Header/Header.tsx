@@ -1,23 +1,28 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Logo } from '@/shared/ui/Logo'
-import { NavMenu } from '@/shared/ui/NavMenu/NavMenu'
-import { Input } from '@/shared/ui/Input'
-import { Button } from '@/shared/ui/Button'
-import { CircleImage } from '@/shared/ui/CircleImage/CircleImage'
-import { ROUTES } from '@/shared/lib/constants'
-import MoonIcon from './moon.svg?react'
-import BellIcon from '@/shared/image/Bell-in-Header.svg?react'
-import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react'
-import HeartActiveIcon from '@/wigets/UserCard/icons/heart-active.svg?react'
-import styles from './Header.module.css'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Logo } from '@/shared/ui/Logo';
+import { NavMenu } from '@/shared/ui/NavMenu/NavMenu';
+import { Input } from '@/shared/ui/Input';
+import { Button } from '@/shared/ui/Button';
+import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
+import { Modal } from '@/shared/ui/Modal';
+import { AllSkillsCategory } from '@/wigets/AllSkillsCategory';
+import { ModalInteractions } from '@/wigets/ModalInteractions';
+import { ROUTES } from '@/shared/lib/constants';
+import MoonIcon from './moon.svg?react';
+import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
+import HeartIcon from '@/wigets/UserCard/icons/heart.svg?react';
+import HeartActiveIcon from '@/wigets/UserCard/icons/heart-active.svg?react';
+import styles from './Header.module.css';
 
 interface HeaderProps {
-  isAuth?: boolean
-  userName?: string
-  userAvatar?: string
-  favoritesUrl?: string
-  isHeartActive?: boolean
+  isAuth?: boolean;
+  userName?: string;
+  userAvatar?: string;
+  favoritesUrl?: string;
+  isHeartActive?: boolean;
+  onProfileClick?: () => void;
+  onLogout?: () => void;
 }
 
 export const Header = ({
@@ -26,17 +31,30 @@ export const Header = ({
   userAvatar = '',
   favoritesUrl = '/favorites',
   isHeartActive = false,
+  onProfileClick,
+  onLogout,
 }: HeaderProps) => {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [isSkillsOpen, setIsSkillsOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  const handleProfileSelect = () => {
+    setIsProfileOpen(false);
+    onProfileClick?.();
+  };
+
+  const handleLogoutSelect = () => {
+    setIsProfileOpen(false);
+    onLogout?.();
+  };
   return (
     <header className={styles.header}>
       <div className={styles.headerContainer}>
         <Logo />
         <nav className={styles.navigation}>
-          <NavMenu text={'О проекте'} to={ROUTES.HOME} />
+          <NavMenu text="О проекте" to={ROUTES.HOME} />
           <NavMenu
-            text={'Все навыки'}
+            text="Все навыки"
             hasArrow
             isOpen={isSkillsOpen}
             onClick={() => setIsSkillsOpen((open) => !open)}
@@ -45,8 +63,8 @@ export const Header = ({
         <Input
           value={searchQuery}
           onChange={setSearchQuery}
-          type={'search'}
-          placeholder={'Искать навык'}
+          type="search"
+          placeholder="Искать навык"
         />
         <div className={styles.actionContainer}>
           <div className={styles.actions}>
@@ -54,7 +72,7 @@ export const Header = ({
               type="button"
               className={styles.actionButton}
               aria-label="Включить темную тему"
-              onClick={() => {}}
+              onClick={() => { }}
             >
               <MoonIcon width={24} height={24} aria-hidden />
             </button>
@@ -64,11 +82,15 @@ export const Header = ({
                   type="button"
                   className={styles.actionButton}
                   aria-label="Уведомления"
-                  onClick={() => {}}
+                  onClick={() => { }}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
                 </button>
-                <Link to={favoritesUrl} className={styles.actionButton} aria-label="Избранное">
+                <Link
+                  to={favoritesUrl}
+                  className={styles.actionButton}
+                  aria-label="Избранное"
+                >
                   {isHeartActive ? (
                     <HeartActiveIcon width={24} height={24} aria-hidden />
                   ) : (
@@ -79,10 +101,15 @@ export const Header = ({
             )}
           </div>
           {isAuth ? (
-            <div className={styles.userProfile}>
+            <button
+              type="button"
+              className={styles.userProfile}
+              onClick={() => setIsProfileOpen((open) => !open)}
+              aria-expanded={isProfileOpen}
+            >
               <span className={styles.userName}>{userName}</span>
               <CircleImage src={userAvatar} alt={userName} size={48} />
-            </div>
+            </button>
           ) : (
             <div className={styles.userGroup}>
               <Button variant={'secondary'} to={ROUTES.LOGIN}>
@@ -93,6 +120,27 @@ export const Header = ({
           )}
         </div>
       </div>
+
+      <Modal
+        variant="popover"
+        isOpen={isSkillsOpen}
+        onClose={() => setIsSkillsOpen(false)}
+        className={styles.skillsModal}
+      >
+        <AllSkillsCategory />
+      </Modal>
+
+      <Modal
+        variant="popover"
+        isOpen={isProfileOpen}
+        onClose={() => setIsProfileOpen(false)}
+        className={styles.profileModal}
+      >
+        <ModalInteractions
+          onProfileClick={handleProfileSelect}
+          onLogout={handleLogoutSelect}
+        />
+      </Modal>
     </header>
-  )
-}
+  );
+};
