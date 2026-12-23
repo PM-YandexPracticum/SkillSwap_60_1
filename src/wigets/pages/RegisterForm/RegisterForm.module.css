@@ -2,6 +2,7 @@
   /* Разделитель AuthForm использует эти токены для линий и отступов. */
   --color-border: #e4e8df;
   --space-xs: 2px;
+
   justify-content: center;
   padding: clamp(var(--space-sm), calc((100% - 320px) / 2), 60px);
 }
