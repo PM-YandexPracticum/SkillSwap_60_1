@@ -4,6 +4,7 @@ import illustration from '@/shared/image/UserInfo.svg'
 import styles from './UserRegisterUI.module.css'
 import { HeaderAuth } from '@/wigets/HeaderAuth'
 import { Step } from '@/shared/ui/Step'
+import { ImageForm } from '@/shared/ui/ImageForm'
 
 export interface UserRegisterUIProps extends Omit<FormUserProps, 'className'> {
   onClose?: () => void
@@ -22,11 +23,11 @@ export const UserRegisterUI = ({ onClose, ...formProps }: UserRegisterUIProps) =
             <FormUser {...formProps} />
 
             <PlaceForm className={styles.rightCard}>
-              <img src={illustration} alt="Пользователь" className={styles.illustration} />
-              <h2 className={styles.infoTitle}>Расскажите немного о себе</h2>
-              <p className={styles.infoText}>
-                Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена
-              </p>
+              <ImageForm 
+                image={illustration}
+                title='Расскажите немного о себе'
+                text='Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена'
+                />
             </PlaceForm>
           </div>
         </main>
