@@ -2,7 +2,6 @@
   /* Разделитель AuthForm использует эти токены для линий и отступов. */
   --color-border: #e4e8df;
   --space-xs: 2px;
-
   justify-content: center;
   padding: clamp(var(--space-sm), calc((100% - 320px) / 2), 60px);
 }
@@ -38,4 +37,15 @@
 
 .loginPrompt {
   letter-spacing: 0.02em;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.container {
+  display: flex;
 }
