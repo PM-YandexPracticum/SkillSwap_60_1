@@ -9,6 +9,8 @@ export interface HeaderFooterProps {
   userName?: string;
   userAvatar?: string;
   favoritesUrl?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 export const HeaderFooter = ({
@@ -17,6 +19,8 @@ export const HeaderFooter = ({
   userName,
   userAvatar,
   favoritesUrl,
+  searchValue,
+  onSearchChange,
 }: HeaderFooterProps) => {
   return (
     <div className={styles.wrapper}>
@@ -25,6 +29,8 @@ export const HeaderFooter = ({
         userName={userName}
         userAvatar={userAvatar}
         favoritesUrl={favoritesUrl}
+        searchValue={searchValue}
+        onSearchChange={onSearchChange}
       />
       <main className={styles.main}>{children}</main>
       <Footer />
