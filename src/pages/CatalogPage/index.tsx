@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { generatePath, useNavigate } from 'react-router-dom'
 import { HeaderFooter } from '@/wigets/HeaderFooter'
 import { CatalogPageUI, type ActiveFilter } from '@/wigets/pages/CatalogPageUI'
@@ -9,6 +9,8 @@ import { getSkills } from '@/entities/skill'
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants'
 import type { UserCardItem } from '@/wigets/UserCardsContainer/UserCardsContainer'
 import type { Skill } from '@/shared/types'
+
+const PAGE_SIZE = 6
 
 const INITIAL_FILTERS: FilterParams = {
   mode: 'all',
@@ -40,11 +42,20 @@ function getAge(birthDate?: string): number {
   return age
 }
 
+function getTime(value: unknown): number {
+  if (!value) return NaN
+  return Date.parse(String(value))
+}
+
 export default function CatalogPage() {
   const [filters, setFilters] = useState<FilterParams>(INITIAL_FILTERS)
   const [searchQuery, setSearchQuery] = useState('')
   const [showAllMode, setShowAllMode] = useState<'popular' | 'new' | null>(null)
   const [sortByNew, setSortByNew] = useState(true)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+  const loadMoreRef = useRef<HTMLDivElement | null>(null)
+
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
 
@@ -62,17 +73,19 @@ export default function CatalogPage() {
     }
   }, [dispatch, users.length, skills.length, isLoading, error])
 
-  const skillsByAuthor = useMemo(() => {
-    const map = new Map<
+  const { skillsByAuthor, skillToUserId } = useMemo(() => {
+    const byAuthor = new Map<
       string,
       {
         teach: { id: string; title: string; category: string }[]
         learn: { id: string; title: string; category: string }[]
       }
     >()
+    const toUserId = new Map<string, string>()
 
     for (const skill of skills as Skill[]) {
-      const bucket = map.get(skill.authorId) ?? { teach: [], learn: [] }
+      toUserId.set(skill.id, skill.authorId)
+      const bucket = byAuthor.get(skill.authorId) ?? { teach: [], learn: [] }
       const tag = {
         id: skill.id,
         title: skill.title,
@@ -82,18 +95,10 @@ export default function CatalogPage() {
       if (skill.type === 'teach') bucket.teach.push(tag)
       else if (skill.type === 'learn') bucket.learn.push(tag)
 
-      map.set(skill.authorId, bucket)
+      byAuthor.set(skill.authorId, bucket)
     }
 
-    return map
-  }, [skills])
-
-  const skillToUserId = useMemo(() => {
-    const map = new Map<string, string>()
-    for (const skill of skills as Skill[]) {
-      map.set(skill.id, skill.authorId)
-    }
-    return map
+    return { skillsByAuthor: byAuthor, skillToUserId: toUserId }
   }, [skills])
 
   const handleOpenSkill = useCallback(
@@ -122,7 +127,7 @@ export default function CatalogPage() {
         city: user.city,
         age: getAge(user.birthDate),
         about: user.about,
-        avatarUrl: `${user.avatarUrl}`,
+        avatarUrl: user.avatarUrl ?? '',
         likesCount: user.likesCount,
         isFavorite: likedUsersId.includes(user.id),
         isExchangeRequested: requestedIds.has(user.id),
@@ -147,6 +152,36 @@ export default function CatalogPage() {
     Boolean(normalizedQuery) ||
     showAllMode !== null
 
+  const isLoadingMoreRef = useRef(false)
+
+useEffect(() => {
+  if (hasActiveFilters || visibleCount >= allCardItems.length) return
+  const node = loadMoreRef.current
+  if (!node) return
+
+  let timer: ReturnType<typeof setTimeout> | null = null
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting || isLoadingMoreRef.current) return
+      isLoadingMoreRef.current = true
+      setIsLoadingMore(true)
+      timer = setTimeout(() => {
+        setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, allCardItems.length))
+        setIsLoadingMore(false)
+        isLoadingMoreRef.current = false
+      }, 1000)
+    },
+    { rootMargin: '100px' },
+  )
+
+  observer.observe(node)
+  return () => {
+    observer.disconnect()
+    if (timer) clearTimeout(timer)
+  }
+}, [hasActiveFilters, visibleCount, allCardItems.length])
+
   const filteredItems = useMemo(() => {
     const byFilters = filterUsers(users, skills, filters)
     const bySearch = normalizedQuery
@@ -169,16 +204,11 @@ export default function CatalogPage() {
       : byFilters
 
     const sortedUsers = [...bySearch].sort((a, b) => {
-      if (!sortByNew) {
-        return (b.likesCount ?? 0) - (a.likesCount ?? 0)
-      }
+      if (!sortByNew) return (b.likesCount ?? 0) - (a.likesCount ?? 0)
 
-      const aTime = 'createdAt' in a && a.createdAt ? Date.parse(String(a.createdAt)) : NaN
-      const bTime = 'createdAt' in b && b.createdAt ? Date.parse(String(b.createdAt)) : NaN
-      if (!Number.isNaN(aTime) && !Number.isNaN(bTime)) {
-        return bTime - aTime
-      }
-
+      const aTime = 'createdAt' in a ? getTime(a.createdAt) : NaN
+      const bTime = 'createdAt' in b ? getTime(b.createdAt) : NaN
+      if (!Number.isNaN(aTime) && !Number.isNaN(bTime)) return bTime - aTime
       return 0
     })
 
@@ -237,6 +267,25 @@ export default function CatalogPage() {
     [allCardItems],
   )
 
+  const newUsers = useMemo(
+    () =>
+      [...users]
+        .sort((a, b) => {
+          const aTime = 'createdAt' in a ? getTime(a.createdAt) : NaN
+          const bTime = 'createdAt' in b ? getTime(b.createdAt) : NaN
+          if (!Number.isNaN(aTime) && !Number.isNaN(bTime)) return bTime - aTime
+          return 0
+        })
+        .slice(0, 3)
+        .map(toCardItem),
+    [users, toCardItem],
+  )
+
+  const recommendedUsers = useMemo(
+    () => allCardItems.slice(0, visibleCount),
+    [allCardItems, visibleCount],
+  )
+
   return (
     <HeaderFooter
       isAuth={isAuth}
@@ -247,8 +296,8 @@ export default function CatalogPage() {
     >
       <CatalogPageUI
         popularUsers={popularUsers}
-        newUsers={allCardItems.slice(0, 3)}
-        recommendedUsers={allCardItems}
+        newUsers={newUsers}
+        recommendedUsers={recommendedUsers}
         filters={filters}
         onFiltersChange={setFilters}
         onShowAllPopular={() => {
@@ -271,6 +320,11 @@ export default function CatalogPage() {
             : undefined
         }
       />
+
+      {!hasActiveFilters && visibleCount < allCardItems.length && (
+        <div ref={loadMoreRef} aria-hidden="true" style={{ height: 1 }} />
+      )}
+      {isLoadingMore && <p style={{ textAlign: 'center' }}>Загрузка...</p>}
     </HeaderFooter>
   )
 }
