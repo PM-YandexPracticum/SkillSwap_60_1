@@ -4,7 +4,9 @@
   --space-xs: 2px;
 
   justify-content: center;
-  padding: clamp(var(--space-sm), calc((100% - 320px) / 2), 60px);
+  padding: 40px 60px;
+  flex: 1;
+  min-width: 0;
 }
 
 .panel :is(input, button:has(img), button[type='submit']) {
@@ -48,7 +50,12 @@
 }
 
 .container {
+  box-sizing: border-box;
   display: flex;
-  padding: 0 152px;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  padding: 0 24px;
   width: 100%;
+  max-width: 1184px;
 }

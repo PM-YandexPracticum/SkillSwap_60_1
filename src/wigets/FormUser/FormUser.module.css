@@ -118,10 +118,12 @@
   anchor-name: --register-birth-date;
 }
 
-.calendarModal[role='dialog'] {
+.calendarModal.calendarModal[role='dialog'] {
   position: fixed;
   position-anchor: --register-birth-date;
   top: calc(anchor(bottom) + 4px);
+  right: auto;
+  bottom: auto;
   left: anchor(left);
   margin: 0;
   padding: 0;
