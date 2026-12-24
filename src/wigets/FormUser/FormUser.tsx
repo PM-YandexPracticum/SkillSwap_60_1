@@ -3,7 +3,6 @@ import type { ChangeEvent, DragEvent, FormEvent } from 'react'
 import { PlaceForm } from '@/shared/ui/PlaceForm'
 import { Input } from '@/shared/ui/Input'
 import { Button } from '@/shared/ui/Button'
-import { Calendar } from '@/shared/ui/Calendar'
 import Option from '@/shared/ui/Option'
 import type { SkillCategory } from '@/shared/lib/constants'
 import styles from './FormUser.module.css'
@@ -32,17 +31,17 @@ export interface FormUserProps {
 
 const GENDER_OPTIONS: GenderOption[] = ['Не указан', 'Мужской', 'Женский']
 
-const formatDate = (date: Date) => {
-    const day = String(date.getDate()).padStart(2, '0')
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    return `${day}.${month}.${date.getFullYear()}`
+const MIN_BIRTH_DATE = '1920-01-01'
+const MAX_BIRTH_DATE = new Date().toISOString().slice(0, 10)
+
+const toIsoDate = (display: string): string => {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(display)
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : ''
 }
 
-const parseDate = (str: string): Date | undefined => {
-    const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(str)
-    if (!match) return undefined
-    const date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]))
-    return Number.isNaN(date.getTime()) ? undefined : date
+const fromIsoDate = (iso: string): string => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
+    return m ? `${m[3]}.${m[2]}.${m[1]}` : ''
 }
 
 const ChevronIcon = ({ open }: { open: boolean }) => (
@@ -82,8 +81,13 @@ export const FormUser = ({
     )
     const [isDragging, setIsDragging] = useState(false)
     const [name, setName] = useState(initialValues?.name ?? '')
-    const [birthDate, setBirthDate] = useState(initialValues?.birthDate ?? '')
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+    const [birthDateIso, setBirthDateIso] = useState(
+        toIsoDate(initialValues?.birthDate ?? '')
+    )
+    const [gender, setGender] = useState<GenderOption>(
+        initialValues?.gender ?? 'Не указан'
+    )
+    const [city, setCity] = useState<string>(initialValues?.city ?? '')
     const [categoryIds, setCategoryIds] = useState<string[]>(initialValues?.categoryIds ?? [])
     const [subcategoryIds, setSubcategoryIds] = useState<string[]>(
         initialValues?.subcategoryIds ?? []
@@ -92,14 +96,11 @@ export const FormUser = ({
 
     const fileInputRef = useRef<HTMLInputElement>(null)
     const formRef = useRef<HTMLFormElement>(null)
-    const genderWrapperRef = useRef<HTMLDivElement>(null)
-    const cityWrapperRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         const handleOutside = (event: MouseEvent) => {
             if (formRef.current && !formRef.current.contains(event.target as Node)) {
                 setOpenDropdown(null)
-                setIsCalendarOpen(false)
             }
         }
         document.addEventListener('mousedown', handleOutside)
@@ -160,24 +161,13 @@ export const FormUser = ({
 
     const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-
-        const genderInput = genderWrapperRef.current?.querySelector('input')
-        const rawGender = genderInput?.value as GenderOption | undefined
-        const resolvedGender: GenderOption =
-            rawGender && GENDER_OPTIONS.includes(rawGender)
-                ? rawGender
-                : initialValues?.gender ?? 'Не указан'
-
-        const cityInput = cityWrapperRef.current?.querySelector('input')
-        const resolvedCity = cityInput?.value.trim() || initialValues?.city || ''
-
         onSubmit({
             avatar,
             avatarPreviewUrl,
             name: name.trim(),
-            birthDate,
-            gender: resolvedGender,
-            city: resolvedCity,
+            birthDate: fromIsoDate(birthDateIso),
+            gender,
+            city,
             categoryIds,
             subcategoryIds,
         })
@@ -244,69 +234,35 @@ export const FormUser = ({
                 <Input label="Имя" placeholder="Введите ваше имя" value={name} onChange={setName} />
 
                 <div className={styles.row}>
-                    <div className={styles.field}>
-                        <span className={styles.label}>Дата рождения</span>
-                        <button
-                            type="button"
-                            className={`${styles.control} ${isCalendarOpen ? styles.controlOpen : ''}`}
-                            onClick={() => {
-                                setIsCalendarOpen((prev) => !prev)
-                                setOpenDropdown(null)
-                            }}
-                        >
-                            <span className={birthDate ? styles.valueText : styles.placeholder}>
-                                {birthDate || 'дд.мм.гггг'}
-                            </span>
-                            <span className={styles.iconRight} aria-hidden="true">
-                                <svg
-                                    width="24"
-                                    height="24"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                >
-                                    <rect x="3" y="4" width="18" height="17" rx="3" />
-                                    <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
-                                    <circle cx="8" cy="13" r="1" fill="currentColor" />
-                                    <circle cx="12" cy="13" r="1" fill="currentColor" />
-                                    <circle cx="16" cy="13" r="1" fill="currentColor" />
-                                    <circle cx="8" cy="17" r="1" fill="currentColor" />
-                                    <circle cx="12" cy="17" r="1" fill="currentColor" />
-                                </svg>
-                            </span>
-                        </button>
-
-                        {isCalendarOpen && (
-                            <div className={styles.calendarPopover}>
-                                <Calendar
-                                    value={parseDate(birthDate)}
-                                    onChange={(selectedDate) => {
-                                        if (selectedDate) {
-                                            setBirthDate(formatDate(selectedDate))
-                                        }
-                                        setIsCalendarOpen(false)
-                                    }}
-                                    onCancel={() => setIsCalendarOpen(false)}
-                                />
-                            </div>
-                        )}
+                    <div className={styles.field} style={{ minWidth: 0 }}>
+                        <Input
+                            type="date"
+                            label="Дата рождения"
+                            value={birthDateIso}
+                            onChange={setBirthDateIso}
+                            min={MIN_BIRTH_DATE}
+                            max={MAX_BIRTH_DATE}
+                        />
                     </div>
 
-                    <div className={styles.field} ref={genderWrapperRef}>
-                        <span className={styles.label}>Пол</span>
+                    <div className={styles.field} style={{ minWidth: 0 }}>
                         <Option
-                            placeholder={initialValues?.gender ?? 'Не указан'}
+                            label="Пол"
+                            placeholder="Не указан"
                             options={GENDER_OPTIONS}
+                            value={gender}
+                            onChange={(v) => setGender(v as GenderOption)}
                         />
                     </div>
                 </div>
 
-                <div className={styles.field} ref={cityWrapperRef}>
-                    <span className={styles.label}>Город</span>
+                <div className={styles.field}>
                     <Option
-                        placeholder={initialValues?.city || 'Не указан'}
-                        options={[...cities]}
+                        label="Город"
+                        placeholder="Не указан"
+                        options={cities}
+                        value={city || null}
+                        onChange={setCity}
                     />
                 </div>
 
@@ -317,7 +273,6 @@ export const FormUser = ({
                         className={`${styles.control} ${openDropdown === 'category' ? styles.controlOpen : ''}`}
                         onClick={() => {
                             setOpenDropdown((prev) => (prev === 'category' ? null : 'category'))
-                            setIsCalendarOpen(false)
                         }}
                     >
                         <span className={selectedCategoryLabel ? styles.valueText : styles.placeholder}>
@@ -358,13 +313,11 @@ export const FormUser = ({
                         className={[
                             styles.control,
                             openDropdown === 'subcategory' ? styles.controlOpen : '',
-                            categoryIds.length === 0 ? styles.controlDisabled : '',
                         ]
                             .filter(Boolean)
                             .join(' ')}
                         onClick={() => {
                             setOpenDropdown((prev) => (prev === 'subcategory' ? null : 'subcategory'))
-                            setIsCalendarOpen(false)
                         }}
                     >
                         <span className={selectedSubcategoryLabel ? styles.valueText : styles.placeholder}>

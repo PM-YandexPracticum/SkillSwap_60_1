@@ -29,6 +29,7 @@ export interface CatalogPageUIProps {
   onShowAllPopular?: () => void
   onShowAllNew?: () => void
   results?: CatalogResults
+  onCardClick?: (id: string) => void
 }
 
 export const CatalogPageUI = ({
@@ -40,6 +41,7 @@ export const CatalogPageUI = ({
   onShowAllPopular,
   onShowAllNew,
   results,
+  onCardClick
 }: CatalogPageUIProps) => {
   return (
     <div className={styles.catalog}>
@@ -63,6 +65,7 @@ export const CatalogPageUI = ({
             <UserCardsContainer
               title={`Подходящие предложения: ${results.users.length}`}
               users={results.users}
+              onCardClick={onCardClick}
               button={{
                 label: results.sortLabel ?? 'Сначала новые',
                 onClick: results.onSortClick,

@@ -1,1 +1,106 @@
+import { SimilarOfferItem, SkillPageUI } from '@/wigets/pages/SkillPageUI'
+import { generatePath, useNavigate, useParams } from 'react-router-dom'
+import { useAppDispatch, useAppSelector } from '@/store/hooks.ts';
+import NotFoundPage from '@/pages/NotFoundPage';
+import { useEffect } from 'react';
+import { getSkills } from '@/entities/skill';
+import { fetchAllUsers, toggleLikedUsers, User } from '@/entities/user';
+import { HeaderFooter } from '@/wigets/HeaderFooter';
+import { differenceInYears, parseISO } from 'date-fns';
+import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants.ts'
+import { filterUsers } from '@/features/filter'
 
+export default function SkillPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const skills = useAppSelector((state) => state.skills.items);
+  const { users, likedUsersId } = useAppSelector((state) => state.user);
+
+  useEffect(() => {
+    dispatch(getSkills());
+    dispatch(fetchAllUsers());
+  }, [dispatch])
+
+  const skill = skills.find((item) => item.id === id)
+  if (!skill) {
+    return <NotFoundPage />
+  }
+
+  const author = users.find((user) => user.id === skill.authorId)
+  if (!author) {
+    return <NotFoundPage code={500} />
+  }
+
+  const makeCard = (user: User) => {
+    const userSkills = skills.filter((skill) => skill.authorId === user.id);
+    return {
+      name: user.name,
+      city: user.city,
+      age: differenceInYears(new Date(), parseISO(user.birthDate)),
+      avatarUrl: user.avatarUrl ?? '',
+      about: user.about,
+      likesCount: user.likesCount,
+      teachingSkills: userSkills.filter((skill) => skill.type === 'teach'),
+      learningSkills: userSkills.filter((skill) => skill.type === 'learn'),
+      isFavorite: likedUsersId.includes(user.id),
+      onFavoriteClick: () => dispatch(toggleLikedUsers(user.id)),
+    }
+  }
+
+  const authorCard = makeCard(author);
+
+  const category = SKILL_CATEGORIES.find((item) => item.name === skill.category);
+  const similarUsers = category
+    ? filterUsers(users, skills, {
+        mode: 'wantToLearn',
+        skillIds: [category.id],
+        gender: null,
+        cityIds: [],
+      })
+        .filter((user) => user.id !== author.id)
+        .slice(0, 4)
+    : [];
+  if (similarUsers.length < 4) {
+    const otherUsers = filterUsers(users, skills, {
+      mode: 'wantToLearn',
+      skillIds: [],
+      gender: null,
+      cityIds: [],
+    })
+      .filter((user) => user.id !== author.id && !similarUsers.some((item) => item.id === user.id))
+      .slice(0, 4 - similarUsers.length);
+    similarUsers.push(...otherUsers);
+  }
+  const similarOffers: SimilarOfferItem[] = similarUsers.flatMap((user) => {
+    const userOffers = skills.filter((item) => item.authorId === user.id && item.type === 'teach');
+    const offer = userOffers.find((item) => item.category === skill.category) ?? userOffers[0];
+    if (!offer) return []
+    return [
+      {
+        ...makeCard(user),
+        id: offer.id,
+        onDetailsClick: () => navigate(generatePath(ROUTES.SKILL, { id: offer.id })),
+      },
+    ];
+  });
+
+  return (
+    <HeaderFooter>
+      <SkillPageUI
+        key={skill.id}
+        author={authorCard}
+        skill={{
+          title: skill.title,
+          categoryLabel: [skill.category, ...skill.tags].join(' / '),
+          description: skill.description,
+          images: skill.imageUrl,
+        }}
+        similarOffers={similarOffers}
+        isFavorite={authorCard.isFavorite}
+        onToggleFavorite={authorCard.onFavoriteClick}
+      />
+    </HeaderFooter>
+  )
+}
