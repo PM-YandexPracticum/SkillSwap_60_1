@@ -6,6 +6,7 @@ export const ROUTES = {
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
+  REGISTER_STEP_2: '/register/step-2',
 } as const
 
 export const LOCAL_STORAGE_KEYS = {
