@@ -13,6 +13,8 @@ export interface HeaderFooterProps {
   userName?: string;
   userAvatar?: string;
   favoritesUrl?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
   isHeartActive?: boolean;
   onProfileClick?: () => void;
   onLogout?: () => void;
@@ -21,6 +23,12 @@ export interface HeaderFooterProps {
 
 export const HeaderFooter = ({
   children,
+  isAuth,
+  userName,
+  userAvatar,
+  favoritesUrl,
+  searchValue,
+  onSearchChange,
   isAuth: isAuthProp,
   userName: userNameProp,
   userAvatar: userAvatarProp,
@@ -64,6 +72,8 @@ export const HeaderFooter = ({
         userName={userName}
         userAvatar={userAvatar}
         favoritesUrl={favoritesUrl}
+        searchValue={searchValue}
+        onSearchChange={onSearchChange}
         isHeartActive={isHeartActive}
         onProfileClick={handleProfileClick}
         onLogout={handleLogout}

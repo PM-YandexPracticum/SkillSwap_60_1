@@ -20,6 +20,17 @@ interface HeaderProps {
   userName?: string;
   userAvatar?: string;
   favoritesUrl?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+}
+
+interface HeaderProps {
+  isAuth?: boolean;
+  userName?: string;
+  userAvatar?: string;
+  favoritesUrl?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
   isHeartActive?: boolean;
   onProfileClick?: () => void;
   onLogout?: () => void;
@@ -30,12 +41,18 @@ export const Header = ({
   userName = '',
   userAvatar = '',
   favoritesUrl = '/favorites',
+  searchValue,
+  onSearchChange,
   isHeartActive = false,
   onProfileClick,
   onLogout,
 }: HeaderProps) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [localSearch, setLocalSearch] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+
+  const currentSearch = searchValue ?? localSearch;
+  const handleSearchChange = onSearchChange ?? setLocalSearch;
+
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const handleProfileSelect = () => {
@@ -61,10 +78,10 @@ export const Header = ({
           />
         </nav>
         <Input
-          value={searchQuery}
-          onChange={setSearchQuery}
-          type="search"
-          placeholder="Искать навык"
+          value={currentSearch}
+          onChange={handleSearchChange}
+          type={'search'}
+          placeholder={'Искать навык'}
         />
         <div className={styles.actionContainer}>
           <div className={styles.actions}>
