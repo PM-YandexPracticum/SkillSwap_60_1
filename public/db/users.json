@@ -11,7 +11,8 @@
     "avatarUrl": "/images/avatars/Maria1.jpg",
     "createdAt": "2026-12-01T10:00:00Z",
     "likesCount": 12,
-    "likedUserIds": ["3", "7", "15"]
+    "likedUserIds": ["3", "7", "15"],
+    "learn": ["Управление командой", "Фотография", "Навыки обучения", "Видеомонтаж"]
   },
   {
     "id": "2",
@@ -25,7 +26,8 @@
     "avatarUrl": "/images/avatars/Aleksandr2.jpg",
     "createdAt": "2026-12-01T11:00:00Z",
     "likesCount": 8,
-    "likedUserIds": ["5", "13"]
+    "likedUserIds": ["5", "13"],
+    "learn": ["Подготовка к экзаменам (IELTS, TOEFL)", "Приготовление еды", "Йога и медитация"]
   },
   {
     "id": "3",
@@ -39,7 +41,8 @@
     "avatarUrl": "/images/avatars/Elena3.jpg",
     "createdAt": "2026-12-01T12:00:00Z",
     "likesCount": 24,
-    "likedUserIds": ["1", "9"]
+    "likedUserIds": ["1", "9"],
+    "learn": ["Баланс жизни и работы"]
   },
   {
     "id": "4",
@@ -53,7 +56,8 @@
     "avatarUrl": "/images/avatars/Dmitriy4.jpg",
     "createdAt": "2026-12-02T10:00:00Z",
     "likesCount": 5,
-    "likedUserIds": ["7", "11"]
+    "likedUserIds": ["7", "11"],
+    "learn": ["Сон и восстановление", "Ремонт", "Домашние растения", "Домашние финансы"]
   },
   {
     "id": "5",
@@ -67,7 +71,8 @@
     "avatarUrl": "/images/avatars/Irina5.jpg",
     "createdAt": "2026-12-02T11:00:00Z",
     "likesCount": 17,
-    "likedUserIds": ["2", "10"]
+    "likedUserIds": ["2", "10"],
+    "learn": []
   },
   {
     "id": "6",
@@ -81,7 +86,8 @@
     "avatarUrl": "/images/avatars/Anna6.jpg",
     "createdAt": "2026-12-02T12:00:00Z",
     "likesCount": 0,
-    "likedUserIds": []
+    "likedUserIds": [],
+    "learn": ["Декор и DIY", "Ремонт", "Фотография", "Проектное управление"]
   },
   {
     "id": "7",
@@ -95,7 +101,8 @@
     "avatarUrl": "/images/avatars/Andrey7.jpg",
     "createdAt": "2026-12-03T10:00:00Z",
     "likesCount": 31,
-    "likedUserIds": ["1", "5", "12"]
+    "likedUserIds": ["1", "5", "12"],
+    "learn": ["Управление командой", "Продажи и переговоры", "Проектное управление"]
   },
   {
     "id": "8",
@@ -109,7 +116,8 @@
     "avatarUrl": "/images/avatars/Nikolay8.jpg",
     "createdAt": "2026-12-03T11:00:00Z",
     "likesCount": 9,
-    "likedUserIds": ["13"]
+    "likedUserIds": ["13"],
+    "learn": ["Декор и DIY", "Музыка и звук", "Французский"]
   },
   {
     "id": "9",
@@ -123,7 +131,8 @@
     "avatarUrl": "/images/avatars/Olga9.jpg",
     "createdAt": "2026-12-03T12:00:00Z",
     "likesCount": 15,
-    "likedUserIds": ["3", "11"]
+    "likedUserIds": ["3", "11"],
+    "learn": ["Резюме и собеседование", "Актёрское мастерство", "Арт-терапия"]
   },
   {
     "id": "10",
@@ -137,7 +146,8 @@
     "avatarUrl": "/images/avatars/Maxim10.jpg",
     "createdAt": "2026-12-04T10:00:00Z",
     "likesCount": 3,
-    "likedUserIds": ["15"]
+    "likedUserIds": ["15"],
+    "learn": ["Продажи и переговоры", "Резюме и собеседование"]
   },
   {
     "id": "11",
@@ -151,7 +161,8 @@
     "avatarUrl": "/images/avatars/Svetlana11.jpg",
     "createdAt": "2026-12-04T11:00:00Z",
     "likesCount": 21,
-    "likedUserIds": ["4", "9", "7", "15", "8"]
+    "likedUserIds": ["4", "9", "7", "15", "8"],
+    "learn": ["Сон и восстановление", "Хранение вещей"]
   },
   {
     "id": "12",
@@ -165,7 +176,8 @@
     "avatarUrl": "/images/avatars/Alexey12.jpg",
     "createdAt": "2026-12-04T12:00:00Z",
     "likesCount": 6,
-    "likedUserIds": ["7", "14"]
+    "likedUserIds": ["7", "14"],
+    "learn": ["Сон и восстановление", "Английский", "Личностное развитие"]
   },
   {
     "id": "13",
@@ -179,7 +191,8 @@
     "avatarUrl": "/images/avatars/Victoria13.jpg",
     "createdAt": "2026-12-05T10:00:00Z",
     "likesCount": 14,
-    "likedUserIds": ["2", "15", "12", "11"]
+    "likedUserIds": ["2", "15", "12", "11"],
+    "learn": ["Проектное управление", "Тайм-менеджмент", "Личностное развитие"]
   },
   {
     "id": "14",
@@ -193,7 +206,8 @@
     "avatarUrl": "/images/avatars/Sergey14.jpg",
     "createdAt": "2026-12-05T11:00:00Z",
     "likesCount": 2,
-    "likedUserIds": []
+    "likedUserIds": [],
+    "learn": ["Продажи и переговоры", "Рисование и иллюстрация", "Музыка и звук"]
   },
   {
     "id": "15",
@@ -207,6 +221,7 @@
     "avatarUrl": "/images/avatars/Ekaterina15.jpg",
     "createdAt": "2026-12-05T12:00:00Z",
     "likesCount": 19,
-    "likedUserIds": ["1", "2", "13"]
+    "likedUserIds": ["1", "2", "13"],
+    "learn": ["Продажи и переговоры", "Рисование и иллюстрация", "Музыка и звук", "Декор и DIY"]
   }
 ]

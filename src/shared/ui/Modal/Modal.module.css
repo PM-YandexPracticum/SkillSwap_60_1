@@ -20,7 +20,6 @@
 
 .popover {
   display: flex;
-  justify-content: center;
   align-items: flex-start;
   padding-top: 10px;
   background-color: transparent;
@@ -53,6 +52,7 @@ html:has(.modal) {
   gap: 40px;
   width: fit-content;
   max-width: calc(100vw - 32px);
+  position: static;
 }
 
 .bordered {

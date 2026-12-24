@@ -56,6 +56,26 @@ export const fetchAllUsers = createAsyncThunk(
   },
 )
 
+export const restoreAuth = createAsyncThunk(
+  'user/restoreAuth',
+  async (_, { rejectWithValue, dispatch }) => {
+    try {
+      const savedUser = localStorage.getItem(STORAGE_KEY)
+      if (savedUser) {
+        const authUser = JSON.parse(savedUser) as AuthUser
+        dispatch(login(authUser))
+        const user = await fetchUserById(authUser.id)
+        if (user) {
+          dispatch(fetchUser.fulfilled(user, 'user/fetchUser', authUser.id))
+        }
+      }
+    } catch (error) {
+      localStorage.removeItem(STORAGE_KEY)
+      return rejectWithValue('Ошибка восстановления сессии')
+    }
+  },
+)
+
 const userSlice = createSlice({
   name: 'user',
   initialState,
@@ -167,6 +187,11 @@ const userSlice = createSlice({
       .addCase(fetchAllUsers.rejected, (state, action) => {
         state.isLoading = false
         state.error = (action.payload as string) || 'Неизвестная ошибка'
+      })
+      .addCase(restoreAuth.rejected, (state) => {
+        state.authUser = null
+        state.isAuth = false
+        state.currentUser = null
       })
   },
 })

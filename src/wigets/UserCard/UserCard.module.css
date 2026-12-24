@@ -9,6 +9,7 @@
   background-color: #fff;
   color: #253017;
   font-family: Roboto, sans-serif;
+  justify-content: space-between;
 }
 
 .extended {
