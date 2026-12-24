@@ -9,6 +9,7 @@ export interface UserCardsContainerProps {
   title: string
   users: UserCardItem[]
   className?: string
+  onCardClick?: (id: string) => void
   button?: {
     label: string
     onClick?: () => void
@@ -21,6 +22,7 @@ export const UserCardsContainer = ({
   title,
   users,
   className,
+  onCardClick,
   button,
 }: UserCardsContainerProps) => {
   return (
@@ -40,8 +42,15 @@ export const UserCardsContainer = ({
         )}
       </div>
       <div className={styles.cardsContainer}>
-        {users.map(({ id, ...cardProps }) => (
-          <UserCard key={id} {...cardProps} />
+        {users.map(({ id, onDetailsClick, ...cardProps }) => (
+          <UserCard
+            key={id}
+            {...cardProps}
+            onDetailsClick={() => {
+              onDetailsClick?.()
+              onCardClick?.(id)
+            }}
+          />
         ))}
       </div>
     </section>

@@ -11,6 +11,7 @@ const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const RegisterPage = lazy(() => import('@/pages/RegisterPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const AllSkillsPage = lazy(() => import('@/pages/SkillPage'))
 
 export function AppRouter() {
   return (
@@ -23,6 +24,8 @@ export function AppRouter() {
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
 
           <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route path={ROUTES.REGISTER} element={<LoginPage />} />
+          <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage />} />
 
           {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />

@@ -2,6 +2,7 @@ import { HeaderFooter } from '@/wigets/HeaderFooter'
 import { Filter } from '@/wigets/Filter'
 import { UserCardsContainer, type UserCardItem } from '@/wigets/UserCardsContainer'
 import type { FilterParams } from '@/features/filter'
+import { Button } from '@/shared/ui/Button'
 import styles from './FavoritesPageUI.module.css'
 
 export interface FavoritesPageUIProps {
@@ -36,7 +37,14 @@ export const FavoritesPageUI = ({
         </div>
         <div className={styles.cardsList}>
           <UserCardsContainer title="Избранное" users={users} />
-          {users.length === 0 && <p className={styles.emptyMessage}>В избранном пока никого нет</p>}
+          {users.length === 0 && (
+            <div className={styles.emptyContainer}>
+              <p className={styles.emptyMessage}>В избранном пока никого нет</p>
+              <Button variant="secondary" to="/" className={styles.emptyButton}>
+                Вернуться в каталог
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </HeaderFooter>
