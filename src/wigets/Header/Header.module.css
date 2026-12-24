@@ -10,6 +10,7 @@
   background-color: var(--color-bg-secondary);
   padding: 36px 36px 20px;
   display: flex;
+  align-items: center;
   gap: var(--space-xl);
   max-width: 1440px;
 }
@@ -22,6 +23,7 @@
 
 .actionContainer {
   display: flex;
+  align-items: center;
   gap: var(--space-lg);
   flex-shrink: 0;
 }
@@ -51,6 +53,10 @@
   align-items: center;
   gap: var(--space-sm);
   flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .userName {
@@ -58,4 +64,21 @@
   font-size: var(--font-size-md);
   line-height: 1.5;
   white-space: nowrap;
+}
+
+.skillsModal {
+  margin: 92px 0 0 36px;
+  padding: 48px;
+  width: fit-content;
+  min-height: auto;
+  height: auto;
+}
+
+.profileModal {
+  margin: 92px 36px 0 auto;
+  padding: 0;
+  border: none;
+  width: fit-content;
+  min-height: auto;
+  height: auto;
 }
