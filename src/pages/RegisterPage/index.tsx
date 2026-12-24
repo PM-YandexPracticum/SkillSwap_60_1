@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { RegisterForm } from '@/wigets/pages/RegisterForm'
 import { fetchUsers } from '@/api/users'
-import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
+import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 
 export default function RegisterPage() {
+  const navigate = useNavigate()
   const [emailError, setEmailError] = useState('')
   const [passwordError, setPasswordError] = useState('')
   const [serverError, setServerError] = useState('')
@@ -54,6 +56,7 @@ export default function RegisterPage() {
         LOCAL_STORAGE_KEYS.REGISTRATION_DRAFT,
         JSON.stringify({ email, password }),
       )
+      navigate(ROUTES.REGISTER_STEP_2)
     } catch {
       setServerError('Не удалось сохранить данные. Попробуйте ещё раз')
     } finally {

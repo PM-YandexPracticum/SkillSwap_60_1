@@ -1,0 +1,73 @@
+.previewBackdrop.previewBackdrop {
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.previewModal.previewModal[role='dialog'] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1020px;
+  max-height: calc(100dvh - 48px);
+  padding: 40px 0 30px;
+  gap: 0;
+  overflow-y: auto;
+}
+
+.previewModal > section {
+  box-sizing: border-box;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.previewHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 24px;
+  text-align: center;
+  color: #253017;
+}
+
+.previewHeader h2 {
+  margin: 0;
+  font-family: Jost, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.previewHeader p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (width <= 540px) {
+  .previewBackdrop.previewBackdrop {
+    padding: 12px;
+  }
+
+  .previewModal.previewModal[role='dialog'] {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+.previewError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  color: #b42318;
+  text-align: center;
+}
+
+.backLink {
+  color: #508826;
+  text-decoration: underline;
+  cursor: pointer;
+}

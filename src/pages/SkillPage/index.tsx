@@ -1,5 +1,5 @@
 import { SimilarOfferItem, SkillPageUI } from '@/wigets/pages/SkillPageUI'
-import { generatePath, useNavigate, useParams } from 'react-router-dom'
+import { generatePath, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks.ts';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { useEffect } from 'react';
@@ -9,10 +9,21 @@ import { HeaderFooter } from '@/wigets/HeaderFooter';
 import { differenceInYears, parseISO } from 'date-fns';
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants.ts'
 import { filterUsers } from '@/features/filter'
+import { ModalApproved } from '@/shared/ui/ModalApproved/ModalApproved'
 
 export default function SkillPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isCreatedModalOpen = location.state?.skillCreated === true
+
+  const handleCloseCreatedModal = () => {
+    navigate(location.pathname + location.search + location.hash, {
+      replace: true,
+      state: null,
+    })
+  }
   const dispatch = useAppDispatch();
 
   const skills = useAppSelector((state) => state.skills.items);
@@ -101,6 +112,15 @@ export default function SkillPage() {
         isFavorite={authorCard.isFavorite}
         onToggleFavorite={authorCard.onFavoriteClick}
       />
+      <ModalApproved
+        isOpen={isCreatedModalOpen}
+        onClose={handleCloseCreatedModal}
+        imageSrc="/images/svg/Done.svg"
+        title="Ваше предложение создано"
+        buttonText="Готово"
+      >
+        Теперь вы можете предложить обмен
+      </ModalApproved>
     </HeaderFooter>
   )
 }
