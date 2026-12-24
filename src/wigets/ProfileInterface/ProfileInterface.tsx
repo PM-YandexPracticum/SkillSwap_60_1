@@ -3,11 +3,14 @@ import type { User } from '@/shared/types'
 import { CircleImage } from '@/shared/ui/CircleImage'
 import LogoIcon from '@/shared/image/Logo.svg'
 import styles from './ProfileInterface.module.css'
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, useMemo } from 'react'
 import { Button } from '@/shared/ui/Button'
 import GalleryEdit from './icons/gallery-edit.svg?react'
 import EditIcon from './icons/edit.svg?react'
 import Option from '@/shared/ui/Option'
+import { format, isValid, parseISO } from 'date-fns'
+import { Modal } from '@/shared/ui/Modal'
+import { Calendar } from '@/shared/ui/Calendar'
 
 export type ProfileFormData = Pick<
   User,
@@ -45,6 +48,21 @@ export const ProfileInterface = ({
     (value: userInfoStateType[K]): void => {
       setFormState((prevState) => ({ ...prevState, [field]: value }))
     }
+
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+  const closeCalendar = () => setIsCalendarOpen(false)
+
+  const birthDate = useMemo(() => {
+    const date = parseISO(formState.birthDate)
+    return isValid(date) ? date : undefined
+  }, [formState.birthDate])
+
+  const handleDateChange = (date?: Date) => {
+    if (date) {
+      handleFieldChange('birthDate')(format(date, 'yyyy-MM-dd'))
+    }
+    closeCalendar()
+  }
 
   const [isPasswordEditing, setIsPasswordEditing] = useState(false)
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -93,6 +111,11 @@ export const ProfileInterface = ({
               value={formState.birthDate}
               onChange={handleFieldChange('birthDate')}
               label="Дата рождения"
+              readOnly
+              onClick={(event) => {
+                event.preventDefault()
+                setIsCalendarOpen(true)
+              }}
             />
           </div>
           <div className={styles.fieldWrapper}>
@@ -145,6 +168,14 @@ export const ProfileInterface = ({
           <GalleryEdit width={24} height={24} aria-label="Изменить аватар" />
         </button>
       </div>
+      <Modal
+        variant="popover"
+        isOpen={isCalendarOpen}
+        onClose={closeCalendar}
+        className={styles.calendarModal}
+      >
+        <Calendar value={birthDate} onChange={handleDateChange} onCancel={closeCalendar} />
+      </Modal>
     </form>
   )
 }

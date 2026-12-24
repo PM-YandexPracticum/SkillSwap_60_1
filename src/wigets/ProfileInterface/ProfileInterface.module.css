@@ -57,6 +57,21 @@
   gap: 4px;
 }
 
+.fieldWrapper input[type='date'] {
+  anchor-name: --birth-date;
+}
+
+.calendarModal[role='dialog'] {
+  position: fixed;
+  position-anchor: --birth-date;
+  top: calc(anchor(bottom) + 4px);
+  left: anchor(left);
+  margin: 0;
+  padding: 0;
+  max-height: 90dvh;
+  overflow: auto;
+}
+
 .aboutField {
   display: flex;
   align-items: center;
