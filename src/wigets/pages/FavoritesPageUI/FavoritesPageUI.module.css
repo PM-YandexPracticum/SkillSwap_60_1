@@ -16,6 +16,13 @@
   min-width: 0;
 }
 
+.emptyContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .emptyMessage {
   padding: 48px 24px;
   text-align: center;
