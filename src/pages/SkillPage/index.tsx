@@ -62,10 +62,20 @@ export default function SkillPage() {
         .filter((user) => user.id !== author.id)
         .slice(0, 4)
     : [];
+  if (similarUsers.length < 4) {
+    const otherUsers = filterUsers(users, skills, {
+      mode: 'wantToLearn',
+      skillIds: [],
+      gender: null,
+      cityIds: [],
+    })
+      .filter((user) => user.id !== author.id && !similarUsers.some((item) => item.id === user.id))
+      .slice(0, 4 - similarUsers.length);
+    similarUsers.push(...otherUsers);
+  }
   const similarOffers: SimilarOfferItem[] = similarUsers.flatMap((user) => {
-    const offer = skills.find(
-      (item) => item.authorId === user.id && item.category === skill.category,
-    );
+    const userOffers = skills.filter((item) => item.authorId === user.id && item.type === 'teach');
+    const offer = userOffers.find((item) => item.category === skill.category) ?? userOffers[0];
     if (!offer) return []
     return [
       {
