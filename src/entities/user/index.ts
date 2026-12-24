@@ -9,7 +9,8 @@ export {
   updateUser,
   incrementLikes,
   decrementLikes,
-  toggleLikedUsers
+  toggleLikedUsers,
+  restoreAuth
 } from './model/userSlice'
 export type { UserState } from './model/userSlice'
 export type { User, AuthUser } from './model/types'

@@ -22,15 +22,6 @@ interface HeaderProps {
   favoritesUrl?: string;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
-}
-
-interface HeaderProps {
-  isAuth?: boolean;
-  userName?: string;
-  userAvatar?: string;
-  favoritesUrl?: string;
-  searchValue?: string;
-  onSearchChange?: (value: string) => void;
   isHeartActive?: boolean;
   onProfileClick?: () => void;
   onLogout?: () => void;
@@ -143,6 +134,8 @@ export const Header = ({
         isOpen={isSkillsOpen}
         onClose={() => setIsSkillsOpen(false)}
         className={styles.skillsModal}
+        bordered={true}
+        backdropClassName={styles.skillsModalBackDrop}
       >
         <AllSkillsCategory />
       </Modal>
@@ -152,6 +145,8 @@ export const Header = ({
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
         className={styles.profileModal}
+        bordered={true}
+        backdropClassName={styles.profileModalBackDrop}
       >
         <ModalInteractions
           onProfileClick={handleProfileSelect}

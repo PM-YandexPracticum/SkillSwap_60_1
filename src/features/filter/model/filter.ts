@@ -8,8 +8,8 @@ const GENDER_MAP: Record<FilterGender, User['gender']> = {
 }
 
 const MODE_MAP: Record<Exclude<FilterMode, 'all'>, SkillType> = {
-  wantToLearn: 'teach',
-  canTeach: 'learn',
+  wantToLearn: 'learn',
+  canTeach: 'teach',
 }
 
 const matchesSkill = (skill: Skill, skillIds: string[]) => {
@@ -41,11 +41,14 @@ export const filterUsers = (users: User[], skills: Skill[], filters: FilterParam
       return true
     }
 
-    return skills.some(
+    return filters.mode === 'all' || skills.some(
       (skill) =>
         skill.authorId === user.id &&
-        (filters.mode === 'all' || skill.type === MODE_MAP[filters.mode]) &&
+        skill.type === MODE_MAP[filters.mode as Exclude<FilterMode, 'all'>] &&
         matchesSkill(skill, filters.skillIds),
+    ) || (
+      filters.mode === 'wantToLearn' &&
+      (user.learn?.length ?? 0) > 0
     )
   })
 }

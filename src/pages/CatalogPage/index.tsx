@@ -8,7 +8,7 @@ import { fetchAllUsers, toggleLikedUsers } from '@/entities/user'
 import { getSkills } from '@/entities/skill'
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants'
 import type { UserCardItem } from '@/wigets/UserCardsContainer/UserCardsContainer'
-import type { Skill } from '@/shared/types'
+import type { Skill, User } from '@/shared/types'
 
 const PAGE_SIZE = 6
 
@@ -27,6 +27,13 @@ const CATEGORY_KEY_MAP = new Map<string, string>(
     ...category.subcategories.map((sub) => [sub.name, category.id] as const),
   ]),
 )
+
+const LEARN_CATEGORY_MAP = new Map<string, string>()
+  for (const category of SKILL_CATEGORIES) {
+    for (const sub of category.subcategories) {
+      LEARN_CATEGORY_MAP.set(sub.name, category.id)
+    }
+  }
 
 function getAge(birthDate?: string): number {
   if (!birthDate) return 0
@@ -91,15 +98,25 @@ export default function CatalogPage() {
         title: skill.title,
         category: CATEGORY_KEY_MAP.get(skill.category) ?? 'default',
       }
+      const user: User | undefined = users.find((u)=> u.id === skill.authorId)
+
+      if (user) {
+        (user.learn ?? []).map((title) => (
+          bucket.learn.push({
+            id: `learn-${user.id}-${title}`,
+            title,
+            category: LEARN_CATEGORY_MAP.get(title) ?? 'default',
+          })
+        ))
+      }
 
       if (skill.type === 'teach') bucket.teach.push(tag)
-      else if (skill.type === 'learn') bucket.learn.push(tag)
 
       byAuthor.set(skill.authorId, bucket)
     }
 
     return { skillsByAuthor: byAuthor, skillToUserId: toUserId }
-  }, [skills])
+  }, [skills, users])
 
   const handleOpenSkill = useCallback(
     (cardOrSkillId: string) => {

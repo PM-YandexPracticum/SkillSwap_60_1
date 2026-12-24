@@ -28,6 +28,7 @@ export interface User {
   likesCount: number
   createdAt: string
   likedUserIds: string[]
+  learn: string[]
 }
 
 // ─── Request ─────────────────────────────────────────────

@@ -23,10 +23,6 @@ export interface HeaderFooterProps {
 
 export const HeaderFooter = ({
   children,
-  isAuth,
-  userName,
-  userAvatar,
-  favoritesUrl,
   searchValue,
   onSearchChange,
   isAuth: isAuthProp,
