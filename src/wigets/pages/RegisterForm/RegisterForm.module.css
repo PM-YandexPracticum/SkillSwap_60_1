@@ -49,4 +49,6 @@
 
 .container {
   display: flex;
+  padding: 0 152px;
+  width: 100%;
 }
