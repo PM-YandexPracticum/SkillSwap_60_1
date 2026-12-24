@@ -114,15 +114,19 @@
     color: #253017;
 }
 
-.calendarPopover {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    z-index: 30;
-    border: 1px solid #69735d;
-    border-radius: 12px;
-    background-color: #fff;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+.field input[type='date'] {
+  anchor-name: --register-birth-date;
+}
+
+.calendarModal[role='dialog'] {
+  position: fixed;
+  position-anchor: --register-birth-date;
+  top: calc(anchor(bottom) + 4px);
+  left: anchor(left);
+  margin: 0;
+  padding: 0;
+  max-height: 90dvh;
+  overflow: auto;
 }
 
 .dropdown {
