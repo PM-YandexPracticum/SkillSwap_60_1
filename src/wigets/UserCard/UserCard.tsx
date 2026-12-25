@@ -50,7 +50,9 @@ const renderSkills = (skills: SkillTag[], title: string) => {
       <h4>{title}</h4>
       <div className={styles.tags}>
         {skills.slice(0, 2).map((skill) => {
-          const colors = CATEGORY_TAG_COLORS[skill.category] ?? CATEGORY_TAG_COLORS.default
+          const fallbackColors = { bg: '#E8ECF7', text: '#253017' }
+          const colors =
+            CATEGORY_TAG_COLORS[skill.category] ?? CATEGORY_TAG_COLORS.default ?? fallbackColors
 
           return (
             <Tag key={skill.id} bgColor={colors.bg} textColor={colors.text}>
@@ -103,9 +105,7 @@ export const UserCard = ({
             aria-pressed={isFavorite}
             aria-label="Избранное"
           >
-            {likesCount > 0 && (
-              <span className={styles.likesCount}>{likesCount}</span>
-            )}
+            {likesCount > 0 && <span className={styles.likesCount}>{likesCount}</span>}
             <img src={isFavorite ? heartActiveIcon : heartIcon} alt="" width={24} height={24} />
           </button>
         )}

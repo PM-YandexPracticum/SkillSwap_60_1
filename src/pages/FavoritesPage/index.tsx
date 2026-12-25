@@ -1,41 +1,33 @@
-// TODO: реализовать страницу FavoritesPage
-import { useCallback, useMemo, useState, useEffect } from 'react'
-import { useNavigate, generatePath } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { generatePath, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { FavoritesPageUI } from '@/wigets/pages/FavoritesPageUI'
 import type { UserCardItem } from '@/wigets/UserCardsContainer'
 import { filterUsers, type FilterParams } from '@/features/filter'
 import { initialFilters, type FiltersState } from '@/wigets/FiltersUI'
-import { toggleLikedUserAsync, fetchAllUsers } from '@/entities/user'
+import { fetchAllUsers, toggleLikedUserAsync } from '@/entities/user'
+import {
+  buildUserSkillsIndex,
+  getAge as calcAge,
+  mapUserToCardItem,
+} from '@/entities/user/lib/mapUserToCardItem'
 import { getSkills } from '@/entities/skill'
 import type { Skill } from '@/entities/skill'
+import { User } from '@/entities/user'
 import { ROUTES } from '@/shared/lib/constants'
 
-const calcAge = (birthDate: string) => {
-  const birth = new Date(birthDate)
-  const now = new Date()
-  let age = now.getFullYear() - birth.getFullYear()
-  const monthDiff = now.getMonth() - birth.getMonth()
-  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birth.getDate())) {
-    age -= 1
-  }
-  return age
-}
-
-const getUserSkills = (skills: Skill[], userId: string) => ({
-  teachingSkills: skills
-    .filter((s) => s.authorId === userId && s.type === 'teach')
-    .map(({ id, title, category }) => ({ id, title, category })),
-  learningSkills: skills
-    .filter((s) => s.authorId === userId && s.type === 'learn')
-    .map(({ id, title, category }) => ({ id, title, category })),
-})
+export { calcAge }
 
 export default function FavoritesPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+
   const { users, likedUsersIds, isAuth, authUser } = useAppSelector((s) => s.user)
   const { items: skills } = useAppSelector((s) => s.skills)
+  const requestedIds = useMemo(() => new Set<string>(), [])
+
+  const [filters, setFilters] = useState<FiltersState>(initialFilters)
+
   useEffect(() => {
     if (users.length === 0) {
       dispatch(fetchAllUsers())
@@ -47,7 +39,12 @@ export default function FavoritesPage() {
       dispatch(getSkills())
     }
   }, [dispatch, skills.length])
-  const [filters, setFilters] = useState<FiltersState>(initialFilters)
+
+  const { skillsByAuthor, skillToUserId } = useMemo(
+    () => buildUserSkillsIndex(users as unknown as User[], skills as unknown as Skill[]),
+    [users, skills],
+  )
+
   const favoriteUsers = useMemo(
     () =>
       filterUsers(
@@ -64,57 +61,60 @@ export default function FavoritesPage() {
     },
     [dispatch],
   )
+
   const openSkillPage = useCallback(
-    (cardId: string) => {
-      const clickedSkill = skills.find((skill) => skill.id === cardId)
-      const authorId = clickedSkill?.authorId ?? cardId
+    (cardOrSkillId: string) => {
+      const clickedSkill = skills.find((skill) => skill.id === cardOrSkillId)
+      const mappedAuthorId = skillToUserId.get(cardOrSkillId)
+      const authorId = clickedSkill?.authorId ?? mappedAuthorId ?? cardOrSkillId
       const authorSkills = skills.filter((skill) => skill.authorId === authorId)
+      const indexedSkills = skillsByAuthor.get(authorId)
+
       const skillId =
         clickedSkill?.id ??
+        (mappedAuthorId ? cardOrSkillId : undefined) ??
         authorSkills.find((s) => s.type === 'teach')?.id ??
+        indexedSkills?.teach[0]?.id ??
         authorSkills.find((s) => s.type === 'learn')?.id ??
-        cardId
+        indexedSkills?.learn[0]?.id ??
+        cardOrSkillId
+
       navigate(generatePath(ROUTES.SKILL, { id: skillId }), {
         state: { skillId, userId: authorId },
       })
     },
-    [navigate, skills],
+    [navigate, skills, skillToUserId, skillsByAuthor],
   )
 
   const cardItems: UserCardItem[] = useMemo(
     () =>
       favoriteUsers.map((user) => ({
+        ...mapUserToCardItem({
+          user: user as unknown as User,
+          skillsByAuthor,
+          isFavorite: true,
+          isExchangeRequested: requestedIds.has(user.id),
+          onFavoriteClick: () => handleFavoriteClick(user.id),
+          onDetailsClick: (primarySkillId) => openSkillPage(primarySkillId),
+        }),
         id: user.id,
-        name: user.name,
-        city: user.city,
         age: calcAge(user.birthDate),
-        avatarUrl: user.avatarUrl ?? '',
-        about: user.about,
-        likesCount: user.likesCount,
-        teachingSkills: getUserSkills(skills, user.id).teachingSkills,
-        learningSkills: getUserSkills(skills, user.id).learningSkills,
-        isFavorite: true,
-        isExchangeRequested: false,
         isButtonDisabled: false,
-        onFavoriteClick: () => handleFavoriteClick(user.id),
-        onDetailsClick: () => openSkillPage(user.id),
       })),
-    [favoriteUsers, skills, handleFavoriteClick, openSkillPage],
+    [favoriteUsers, skillsByAuthor, requestedIds, handleFavoriteClick, openSkillPage],
   )
 
   const currentUser = authUser ? users.find((u) => u.id === authUser.id) : null
 
   return (
-    <>
-      <FavoritesPageUI
-        users={cardItems}
-        filters={filters}
-        onFiltersChange={setFilters}
-        isAuth={isAuth}
-        userName={authUser?.name}
-        userAvatar={currentUser?.avatarUrl ?? ''}
-        favoritesUrl="/favorites"
-      />
-    </>
+    <FavoritesPageUI
+      users={cardItems}
+      filters={filters}
+      onFiltersChange={setFilters}
+      isAuth={isAuth}
+      userName={authUser?.name}
+      userAvatar={currentUser?.avatarUrl ?? ''}
+      favoritesUrl="/favorites"
+    />
   )
 }
