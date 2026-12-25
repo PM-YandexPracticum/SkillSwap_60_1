@@ -19,6 +19,7 @@ export interface HeaderFooterProps {
   onProfileClick?: () => void;
   onLogout?: () => void;
   mainClassName?: string;
+  notification?: boolean;
 }
 
 export const HeaderFooter = ({
@@ -33,6 +34,7 @@ export const HeaderFooter = ({
   onProfileClick,
   onLogout,
   mainClassName,
+  notification,
 }: HeaderFooterProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -73,6 +75,7 @@ export const HeaderFooter = ({
         isHeartActive={isHeartActive}
         onProfileClick={handleProfileClick}
         onLogout={handleLogout}
+        notification={notification}
       />
       <main className={`${styles.main} ${mainClassName ?? ''}`.trim()}>
         {children}
