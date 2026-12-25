@@ -5,6 +5,10 @@ import { CatalogPageUI, type ActiveFilter } from '@/wigets/pages/CatalogPageUI'
 import { filterUsers, type FilterParams } from '@/features/filter'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchAllUsers, toggleLikedUserAsync } from '@/entities/user'
+import {
+  buildUserSkillsIndex,
+  mapUserToCardItem,
+} from '@/entities/user/lib/mapUserToCardItem'
 import { getSkills } from '@/entities/skill'
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants'
 import type { UserCardItem } from '@/wigets/UserCardsContainer/UserCardsContainer'
@@ -17,36 +21,6 @@ const INITIAL_FILTERS: FilterParams = {
   gender: null,
   cityIds: [],
   skillIds: [],
-}
-
-const CATEGORY_KEY_MAP = new Map<string, string>(
-  SKILL_CATEGORIES.flatMap((category) => [
-    [category.id, category.id],
-    [category.name, category.id],
-    ...category.subcategories.map((sub) => [sub.id, category.id] as const),
-    ...category.subcategories.map((sub) => [sub.name, category.id] as const),
-  ]),
-)
-
-const LEARN_CATEGORY_MAP = new Map<string, string>()
-  for (const category of SKILL_CATEGORIES) {
-    for (const sub of category.subcategories) {
-      LEARN_CATEGORY_MAP.set(sub.name, category.id)
-    }
-  }
-
-function getAge(birthDate?: string): number {
-  if (!birthDate) return 0
-  const date = new Date(birthDate)
-  if (Number.isNaN(date.getTime())) return 0
-
-  const today = new Date()
-  let age = today.getFullYear() - date.getFullYear()
-  const monthDiff = today.getMonth() - date.getMonth()
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < date.getDate())) {
-    age -= 1
-  }
-  return age
 }
 
 function getTime(value: unknown): number {
@@ -62,6 +36,7 @@ export default function CatalogPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
+  const isLoadingMoreRef = useRef(false)
 
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -80,43 +55,10 @@ export default function CatalogPage() {
     }
   }, [dispatch, users.length, skills.length, isLoading, error])
 
-  const { skillsByAuthor, skillToUserId } = useMemo(() => {
-    const byAuthor = new Map<
-      string,
-      {
-        teach: { id: string; title: string; category: string }[]
-        learn: { id: string; title: string; category: string }[]
-      }
-    >()
-    const toUserId = new Map<string, string>()
-
-    for (const skill of skills as Skill[]) {
-      toUserId.set(skill.id, skill.authorId)
-      const bucket = byAuthor.get(skill.authorId) ?? { teach: [], learn: [] }
-      const tag = {
-        id: skill.id,
-        title: skill.title,
-        category: CATEGORY_KEY_MAP.get(skill.category) ?? 'default',
-      }
-      const user: User | undefined = users.find((u)=> u.id === skill.authorId)
-
-      if (user) {
-        (user.learn ?? []).map((title) => (
-          bucket.learn.push({
-            id: `learn-${user.id}-${title}`,
-            title,
-            category: LEARN_CATEGORY_MAP.get(title) ?? 'default',
-          })
-        ))
-      }
-
-      if (skill.type === 'teach') bucket.teach.push(tag)
-
-      byAuthor.set(skill.authorId, bucket)
-    }
-
-    return { skillsByAuthor: byAuthor, skillToUserId: toUserId }
-  }, [skills, users])
+  const { skillsByAuthor, skillToUserId } = useMemo(
+    () => buildUserSkillsIndex(users as User[], skills as Skill[]),
+    [users, skills],
+  )
 
   const handleOpenSkill = useCallback(
     (cardOrSkillId: string) => {
@@ -134,30 +76,22 @@ export default function CatalogPage() {
   )
 
   const toCardItem = useCallback(
-    (user: (typeof users)[number]): UserCardItem => {
-      const userSkills = skillsByAuthor.get(user.id)
-      const primarySkillId = userSkills?.teach[0]?.id ?? userSkills?.learn[0]?.id ?? user.id
-
-      return {
-        id: primarySkillId,
-        name: user.name,
-        city: user.city,
-        age: getAge(user.birthDate),
-        about: user.about,
-        avatarUrl: user.avatarUrl ?? '',
-        likesCount: user.likesCount,
+    (user: User): UserCardItem =>
+      mapUserToCardItem({
+        user,
+        skillsByAuthor,
         isFavorite: likedUsersIds.includes(user.id),
         isExchangeRequested: requestedIds.has(user.id),
-        teachingSkills: userSkills?.teach ?? [],
-        learningSkills: userSkills?.learn ?? [],
         onFavoriteClick: () => dispatch(toggleLikedUserAsync(user.id)),
-        onDetailsClick: () => handleOpenSkill(primarySkillId),
-      }
-    },
+        onDetailsClick: (primarySkillId) => handleOpenSkill(primarySkillId),
+      }),
     [skillsByAuthor, likedUsersIds, requestedIds, dispatch, handleOpenSkill],
   )
 
-  const allCardItems = useMemo(() => users.map(toCardItem), [users, toCardItem])
+  const allCardItems = useMemo(
+    () => (users as User[]).map(toCardItem),
+    [users, toCardItem],
+  )
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
@@ -169,35 +103,33 @@ export default function CatalogPage() {
     Boolean(normalizedQuery) ||
     showAllMode !== null
 
-  const isLoadingMoreRef = useRef(false)
+  useEffect(() => {
+    if (hasActiveFilters || visibleCount >= allCardItems.length) return
+    const node = loadMoreRef.current
+    if (!node) return
 
-useEffect(() => {
-  if (hasActiveFilters || visibleCount >= allCardItems.length) return
-  const node = loadMoreRef.current
-  if (!node) return
+    let timer: ReturnType<typeof setTimeout> | null = null
 
-  let timer: ReturnType<typeof setTimeout> | null = null
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || isLoadingMoreRef.current) return
+        isLoadingMoreRef.current = true
+        setIsLoadingMore(true)
+        timer = setTimeout(() => {
+          setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, allCardItems.length))
+          setIsLoadingMore(false)
+          isLoadingMoreRef.current = false
+        }, 1000)
+      },
+      { rootMargin: '100px' },
+    )
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting || isLoadingMoreRef.current) return
-      isLoadingMoreRef.current = true
-      setIsLoadingMore(true)
-      timer = setTimeout(() => {
-        setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, allCardItems.length))
-        setIsLoadingMore(false)
-        isLoadingMoreRef.current = false
-      }, 1000)
-    },
-    { rootMargin: '100px' },
-  )
-
-  observer.observe(node)
-  return () => {
-    observer.disconnect()
-    if (timer) clearTimeout(timer)
-  }
-}, [hasActiveFilters, visibleCount, allCardItems.length])
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      if (timer) clearTimeout(timer)
+    }
+  }, [hasActiveFilters, visibleCount, allCardItems.length])
 
   const filteredItems = useMemo(() => {
     const byFilters = filterUsers(users, skills, filters)
@@ -229,7 +161,7 @@ useEffect(() => {
       return 0
     })
 
-    return sortedUsers.map(toCardItem)
+    return (sortedUsers as User[]).map(toCardItem)
   }, [users, skills, filters, normalizedQuery, sortByNew, toCardItem])
 
   const activeFilters: ActiveFilter[] = useMemo(() => {
@@ -278,7 +210,7 @@ useEffect(() => {
         (cat) => cat.id === skillId || cat.subcategories.some((sub) => sub.id === skillId),
       )
       const sub = category?.subcategories.find((sub) => sub.id === skillId)
-      
+
       list.push({
         id: `skill-${skillId}`,
         label: sub?.name ?? category?.name ?? skillId,
@@ -302,7 +234,7 @@ useEffect(() => {
 
   const newUsers = useMemo(
     () =>
-      [...users]
+      [...(users as User[])]
         .sort((a, b) => {
           const aTime = 'createdAt' in a ? getTime(a.createdAt) : NaN
           const bTime = 'createdAt' in b ? getTime(b.createdAt) : NaN
