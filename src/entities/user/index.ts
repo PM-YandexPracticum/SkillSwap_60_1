@@ -7,7 +7,8 @@ export {
   loginAsync,
   registerAsync,
   updateUserAsync,
-  restoreAuth
+  restoreAuth,
+  addExchangeProposalAsync
 } from './model/userSlice'
 export type { UserState } from './model/userSlice'
 export type { User, AuthUser } from './model/types'

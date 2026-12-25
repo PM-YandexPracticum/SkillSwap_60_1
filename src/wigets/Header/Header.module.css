@@ -91,3 +91,10 @@
   justify-content: flex-end;
   margin: auto;
 }
+
+.notification {
+  position: absolute;
+  margin-top: 92px;
+  margin-right: 900px;
+  width: fit-content;
+}

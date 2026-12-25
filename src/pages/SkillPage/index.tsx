@@ -4,13 +4,12 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks.ts';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { useEffect, useState } from 'react';
 import { getSkills } from '@/entities/skill';
-import { fetchAllUsers, toggleLikedUserAsync, User } from '@/entities/user';
+import { fetchAllUsers, toggleLikedUserAsync, User, addExchangeProposalAsync } from '@/entities/user';
 import { HeaderFooter } from '@/wigets/HeaderFooter';
 import { differenceInYears, parseISO } from 'date-fns';
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants.ts'
 import { filterUsers } from '@/features/filter'
 import { ModalApproved } from '@/shared/ui/ModalApproved/ModalApproved'
-import { Notification } from '@/shared/ui/Notification'
 
 export default function SkillPage() {
   const { id } = useParams();
@@ -31,9 +30,8 @@ export default function SkillPage() {
   const skills = useAppSelector((state) => state.skills.items);
   const { users, likedUsersIds } = useAppSelector((state) => state.user);
 
-  const handleProposeExchange = () => {
-    setShowNotification(true)
-  }
+  const allExchangeProposal = useAppSelector((state) => state.user.exchangeProposal);
+  const isAuth = !!useAppSelector(state=>state.user.authUser);
 
   useEffect(() => {
     dispatch(getSkills());
@@ -48,6 +46,17 @@ export default function SkillPage() {
   const author = users.find((user) => user.id === skill.authorId)
   if (!author) {
     return <NotFoundPage code={500} />
+  }
+
+  const hasExchangeProposal = !!allExchangeProposal.find((item) => item === author.id)
+
+  const handleProposeExchange = () => {
+    if(!isAuth) {
+      navigate(ROUTES.REGISTER)
+      return
+    }
+    setShowNotification(true)
+    dispatch(addExchangeProposalAsync(id ?? ''))
   }
 
   const makeCard = (user: User) => {
@@ -104,7 +113,7 @@ export default function SkillPage() {
   });
 
   return (
-    <HeaderFooter>
+    <HeaderFooter notification={showNotification}>
       <SkillPageUI
         key={skill.id}
         author={authorCard}
@@ -114,6 +123,8 @@ export default function SkillPage() {
           description: skill.description,
           images: skill.imageUrl,
           onProposeExchange: handleProposeExchange,
+          hasExchangeProposal,
+          textButton: hasExchangeProposal ? 'Обмен предложен' : 'Предложить обмен'
         }}
         similarOffers={similarOffers}
         isFavorite={authorCard.isFavorite}
@@ -128,12 +139,6 @@ export default function SkillPage() {
       >
         Теперь вы можете предложить обмен
       </ModalApproved>
-      {showNotification && (
-        <Notification
-          message="Заявка на обмен отправлена!"
-          onClose={() => setShowNotification(false)}
-        />
-      )}
     </HeaderFooter>
   )
 }

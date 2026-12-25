@@ -8,7 +8,8 @@ import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
 import { Modal } from '@/shared/ui/Modal';
 import { AllSkillsCategory } from '@/wigets/AllSkillsCategory';
 import { ModalInteractions } from '@/wigets/ModalInteractions';
-import { ModalNotification } from '@/shared/ui/ModalNotification';
+import { NotificationUI } from '@/wigets/NotificationUI';
+import { Notification } from '@/shared/ui/Notification';
 import { ROUTES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
 import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
@@ -26,6 +27,7 @@ interface HeaderProps {
   isHeartActive?: boolean;
   onProfileClick?: () => void;
   onLogout?: () => void;
+  notification?: boolean;
 }
 
 export const Header = ({
@@ -38,6 +40,7 @@ export const Header = ({
   isHeartActive = false,
   onProfileClick,
   onLogout,
+  notification,
 }: HeaderProps) => {
   const [localSearch, setLocalSearch] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
@@ -156,7 +159,7 @@ export const Header = ({
         />
       </Modal>
 
-      <Modal
+      {/* <Modal
         variant="popover"
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}
@@ -164,7 +167,7 @@ export const Header = ({
         bordered={true}
         backdropClassName={styles.profileModalBackDrop}
       >
-        <ModalNotification
+        <NotificationUI
           title=''
           subtitle=""
           date=""
@@ -172,7 +175,14 @@ export const Header = ({
           buttonTo=''
           onButtonClick={()=>{}}
         />
-      </Modal>
+      </Modal> */}
+      {notification && (
+        <Notification
+          message="Заявка на обмен отправлена!"
+          onClose={() => true}
+          className={styles.notification}
+        />
+      )}
     </header>
   );
 };
