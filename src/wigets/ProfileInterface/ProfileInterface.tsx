@@ -14,7 +14,7 @@ import { Calendar } from '@/shared/ui/Calendar'
 
 export type ProfileFormData = Pick<
   User,
-  'email' | 'name' | 'birthDate' | 'gender' | 'city' | 'about'
+  'email' | 'name' | 'birthDate' | 'gender' | 'city' | 'about' | 'password'
 >
 
 export interface ProfileInterfaceProps {
@@ -40,8 +40,10 @@ export const ProfileInterface = ({
     gender: user.gender,
     city: user.city,
     about: user.about,
+    password: ''
   }
   type userInfoStateType = typeof userInfoState
+  const [password, setPassword] = useState('')
   const [formState, setFormState] = useState<userInfoStateType>(userInfoState)
   const handleFieldChange =
     <K extends keyof userInfoStateType>(field: K) =>
@@ -67,7 +69,11 @@ export const ProfileInterface = ({
   const [isPasswordEditing, setIsPasswordEditing] = useState(false)
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSave(formState)
+    if (!password) {
+      onSave(formState)
+    } else {
+      onSave({...formState, password: password})
+    }
   }
 
   return (
@@ -89,7 +95,7 @@ export const ProfileInterface = ({
           </button>
           {isPasswordEditing && (
             <>
-              <Input value={''} onChange={() => {}} type="password" label="Новый пароль" />
+              <Input value={password} onChange={setPassword} type="password" label="Новый пароль" />
               <div className={styles.fieldsInRow}>
                 <Button
                   variant="secondary"

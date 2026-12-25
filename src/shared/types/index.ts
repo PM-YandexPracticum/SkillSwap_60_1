@@ -29,6 +29,7 @@ export interface User {
   createdAt: string
   likedUserIds: string[]
   learn: string[]
+  exchangeProposal: string[]
 }
 
 // ─── Request ─────────────────────────────────────────────

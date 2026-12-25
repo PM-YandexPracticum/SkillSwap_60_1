@@ -6,7 +6,7 @@ import { FavoritesPageUI } from '@/wigets/pages/FavoritesPageUI'
 import type { UserCardItem } from '@/wigets/UserCardsContainer'
 import { filterUsers, type FilterParams } from '@/features/filter'
 import { initialFilters, type FiltersState } from '@/wigets/FiltersUI'
-import { toggleLikedUsers, fetchAllUsers } from '@/entities/user'
+import { toggleLikedUserAsync, fetchAllUsers } from '@/entities/user'
 import { getSkills } from '@/entities/skill'
 import type { Skill } from '@/entities/skill'
 import { ROUTES } from '@/shared/lib/constants'
@@ -34,7 +34,7 @@ const getUserSkills = (skills: Skill[], userId: string) => ({
 export default function FavoritesPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
-  const { users, likedUsersId, isAuth, authUser } = useAppSelector((s) => s.user)
+  const { users, likedUsersIds, isAuth, authUser } = useAppSelector((s) => s.user)
   const { items: skills } = useAppSelector((s) => s.skills)
   useEffect(() => {
     if (users.length === 0) {
@@ -51,16 +51,16 @@ export default function FavoritesPage() {
   const favoriteUsers = useMemo(
     () =>
       filterUsers(
-        users.filter((user) => likedUsersId.includes(user.id)),
+        users.filter((user) => likedUsersIds.includes(user.id)),
         skills,
         filters as FilterParams,
       ),
-    [users, likedUsersId, skills, filters],
+    [users, likedUsersIds, skills, filters],
   )
 
   const handleFavoriteClick = useCallback(
     (id: string) => {
-      dispatch(toggleLikedUsers(id))
+      dispatch(toggleLikedUserAsync(id))
     },
     [dispatch],
   )

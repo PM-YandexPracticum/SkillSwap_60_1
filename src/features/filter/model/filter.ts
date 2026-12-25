@@ -12,6 +12,13 @@ const MODE_MAP: Record<Exclude<FilterMode, 'all'>, SkillType> = {
   canTeach: 'teach',
 }
 
+const LEARN_SUBCATEGORY_MAP = new Map<string, { id: string; name: string }>()
+for (const category of SKILL_CATEGORIES) {
+  for (const sub of category.subcategories) {
+    LEARN_SUBCATEGORY_MAP.set(sub.name, sub)
+  }
+}
+
 const matchesSkill = (skill: Skill, skillIds: string[]) => {
   if (skillIds.length === 0) return true
 
@@ -29,6 +36,23 @@ const matchesSkill = (skill: Skill, skillIds: string[]) => {
   )
 }
 
+const matchesLearn = (learnTitles: string[], skillIds: string[]) => {
+  if (skillIds.length === 0) return true
+
+  return learnTitles.some((title) => {
+    const sub = LEARN_SUBCATEGORY_MAP.get(title)
+    if (!sub) return false
+
+    const category = SKILL_CATEGORIES.find((cat) =>
+      cat.subcategories.some((s) => s.id === sub.id),
+    )
+
+    return skillIds.some(
+      (id) => id === sub.id || id === category?.id,
+    )
+  })
+}
+
 export const filterUsers = (users: User[], skills: Skill[], filters: FilterParams): User[] => {
   return users.filter((user) => {
     const matchesGender = filters.gender === null || user.gender === GENDER_MAP[filters.gender]
@@ -41,14 +65,19 @@ export const filterUsers = (users: User[], skills: Skill[], filters: FilterParam
       return true
     }
 
-    return filters.mode === 'all' || skills.some(
-      (skill) =>
-        skill.authorId === user.id &&
-        skill.type === MODE_MAP[filters.mode as Exclude<FilterMode, 'all'>] &&
-        matchesSkill(skill, filters.skillIds),
-    ) || (
-      filters.mode === 'wantToLearn' &&
-      (user.learn?.length ?? 0) > 0
-    )
+    const matchesTeach = filters.mode === 'all' || filters.mode === 'canTeach'
+      ? skills.some(
+          (skill) =>
+            skill.authorId === user.id &&
+            skill.type === MODE_MAP.canTeach &&
+            matchesSkill(skill, filters.skillIds),
+        )
+      : false
+
+    const matchesLearnInterest = filters.mode === 'all' || filters.mode === 'wantToLearn'
+      ? (user.learn?.length ?? 0) > 0 && matchesLearn(user.learn, filters.skillIds)
+      : false
+
+    return matchesTeach || matchesLearnInterest
   })
 }

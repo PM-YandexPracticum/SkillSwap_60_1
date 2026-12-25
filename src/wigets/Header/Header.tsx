@@ -8,6 +8,7 @@ import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
 import { Modal } from '@/shared/ui/Modal';
 import { AllSkillsCategory } from '@/wigets/AllSkillsCategory';
 import { ModalInteractions } from '@/wigets/ModalInteractions';
+import { ModalNotification } from '@/shared/ui/ModalNotification';
 import { ROUTES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
 import BellIcon from '@/shared/image/Bell-in-Header.svg?react';
@@ -45,6 +46,7 @@ export const Header = ({
   const handleSearchChange = onSearchChange ?? setLocalSearch;
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
   const handleProfileSelect = () => {
     setIsProfileOpen(false);
@@ -90,7 +92,7 @@ export const Header = ({
                   type="button"
                   className={styles.actionButton}
                   aria-label="Уведомления"
-                  onClick={() => { }}
+                  onClick={() => setIsNotificationsOpen((open) => !open)}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
                 </button>
@@ -151,6 +153,24 @@ export const Header = ({
         <ModalInteractions
           onProfileClick={handleProfileSelect}
           onLogout={handleLogoutSelect}
+        />
+      </Modal>
+
+      <Modal
+        variant="popover"
+        isOpen={isNotificationsOpen}
+        onClose={() => setIsNotificationsOpen(false)}
+        className={styles.profileModal}
+        bordered={true}
+        backdropClassName={styles.profileModalBackDrop}
+      >
+        <ModalNotification
+          title=''
+          subtitle=""
+          date=""
+          hasButton={true}
+          buttonTo=''
+          onButtonClick={()=>{}}
         />
       </Modal>
     </header>

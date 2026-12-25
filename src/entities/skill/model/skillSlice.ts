@@ -41,34 +41,24 @@ export const getSkillById = createAsyncThunk(
   },
 )
 
+export const addSkillAsync = createAsyncThunk(
+  'skills/addSkillAsync',
+  async (skill: Skill, { rejectWithValue }) => {
+    try {
+      // Сохраняем на "сервер"
+      const { saveSkill } = await import('@/api/skills')
+      saveSkill(skill)
+      return skill
+    } catch (error) {
+      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка добавления навыка')
+    }
+  },
+)
+
 const skillsSlice = createSlice({
   name: 'skills',
   initialState,
-  reducers: {
-    // Добавление нового навыка
-    addSkill: (state, action: PayloadAction<Skill>) => {
-      state.items.unshift(action.payload)
-    },
-
-    // Обновление данных навыка
-    updateSkill: (state, action: PayloadAction<Partial<Skill> & { id: string }>) => {
-      const index = state.items.findIndex((skill) => skill.id === action.payload.id)
-      if (index !== -1) {
-        state.items[index] = { ...state.items[index], ...action.payload }
-      }
-      if (state.currentSkill?.id === action.payload.id) {
-        state.currentSkill = { ...state.currentSkill, ...action.payload }
-      }
-    },
-
-    // Удаление навыка по ID
-    removeSkill: (state, action: PayloadAction<string>) => {
-      state.items = state.items.filter((skill) => skill.id !== action.payload)
-      if (state.currentSkill?.id === action.payload) {
-        state.currentSkill = null
-      }
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(getSkills.pending, (state) => {
@@ -95,9 +85,19 @@ const skillsSlice = createSlice({
         state.isLoading = false
         state.error = (action.payload as string) || 'Неизвестная ошибка'
       })
+      .addCase(addSkillAsync.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(addSkillAsync.fulfilled, (state, action) => {
+        state.items.unshift(action.payload)
+        state.isLoading = false
+      })
+      .addCase(addSkillAsync.rejected, (state, action) => {
+        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.isLoading = false
+      })
   },
 })
-
-export const { addSkill, updateSkill, removeSkill } = skillsSlice.actions
 
 export default skillsSlice.reducer

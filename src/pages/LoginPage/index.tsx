@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LoginForm } from '@/wigets/pages/LoginForm'
-import { fetchUsers } from '@/api/users'
-import { login, fetchUser } from '@/entities/user'
+import { loginAsync } from '@/entities/user'
 import { useAppDispatch } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -23,34 +22,7 @@ export default function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      const users = await fetchUsers()
-
-      const user = users.find(
-        (item) =>
-          item.email.toLowerCase() === data.email.trim().toLowerCase() &&
-          item.password === data.password,
-      )
-
-      if (!user) {
-        setError({
-          message:
-            'Email или пароль введён неверно. Пожалуйста, проверьте правильность введённых данных',
-          kind: 'credentials',
-        })
-        return
-      }
-
-      await dispatch(fetchUser(user.id)).unwrap()
-
-      dispatch(
-        login({
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          token: `mock_token_${user.id}`,
-        }),
-      )
-
+      await dispatch(loginAsync({ email: data.email, password: data.password })).unwrap()
       navigate(ROUTES.HOME, { replace: true })
     } catch {
       setError({
