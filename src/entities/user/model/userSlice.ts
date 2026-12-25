@@ -202,6 +202,7 @@ const userSlice = createSlice({
           state.isAuth = true
           state.currentUser = action.payload?.user ?? null
           state.likedUsersIds = state.currentUser?.likedUserIds ?? []
+          state.exchangeProposal = state.currentUser?.exchangeProposal ?? []
         } else {
           state.isAuth = false
           state.currentUser =  null

@@ -4,13 +4,12 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks.ts'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { useEffect, useMemo, useState } from 'react'
 import { getSkills } from '@/entities/skill'
-import { fetchAllUsers, toggleLikedUserAsync } from '@/entities/user'
+import { fetchAllUsers, toggleLikedUserAsync, addExchangeProposalAsync } from '@/entities/user'
 import { buildUserSkillsIndex, mapUserToCardItem } from '@/entities/user/lib/mapUserToCardItem'
 import { HeaderFooter } from '@/wigets/HeaderFooter'
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants.ts'
 import { filterUsers } from '@/features/filter'
 import { ModalApproved } from '@/shared/ui/ModalApproved/ModalApproved'
-import { Notification } from '@/shared/ui/Notification'
 import type { Skill, User } from '@/shared/types'
 
 export default function SkillPage() {
@@ -34,9 +33,8 @@ export default function SkillPage() {
   const { users, likedUsersIds } = useAppSelector((state) => state.user)
   const requestedIds = useMemo(() => new Set<string>(), [])
 
-  const handleProposeExchange = () => {
-    setShowNotification(true)
-  }
+  const allExchangeProposal = useAppSelector((state) => state.user.exchangeProposal);
+  const isAuth = !!useAppSelector(state=>state.user.authUser);
 
   useEffect(() => {
     if (skills.length === 0) {
@@ -128,7 +126,7 @@ export default function SkillPage() {
   })
 
   return (
-    <HeaderFooter>
+    <HeaderFooter notification={showNotification}>
       <SkillPageUI
         key={skill.id}
         author={authorCard}
@@ -138,6 +136,8 @@ export default function SkillPage() {
           description: skill.description,
           images: skill.imageUrl,
           onProposeExchange: handleProposeExchange,
+          hasExchangeProposal,
+          textButton: hasExchangeProposal ? 'Обмен предложен' : 'Предложить обмен'
         }}
         similarOffers={similarOffers}
         isFavorite={authorCard.isFavorite}
@@ -152,12 +152,6 @@ export default function SkillPage() {
       >
         Теперь вы можете предложить обмен
       </ModalApproved>
-      {showNotification && (
-        <Notification
-          message="Заявка на обмен отправлена!"
-          onClose={() => setShowNotification(false)}
-        />
-      )}
     </HeaderFooter>
   )
 }
