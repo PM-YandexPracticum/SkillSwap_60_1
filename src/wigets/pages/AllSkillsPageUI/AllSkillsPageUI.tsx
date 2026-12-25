@@ -1,9 +1,10 @@
 import { HeaderFooter } from '@/wigets/HeaderFooter'
 import { AllSkillsCategory } from '@/wigets/AllSkillsCategory'
+import styles from './AllSkillsPageUI.module.css';
 
-export const AllSkillPage = () => {
+export const AllSkillsPageUI = () => {
   return (
-    <HeaderFooter>
+    <HeaderFooter mainClassName={styles.main}>
       <AllSkillsCategory />
     </HeaderFooter>
   )

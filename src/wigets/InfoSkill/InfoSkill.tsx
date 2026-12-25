@@ -12,6 +12,7 @@ export interface InfoSkillProps {
   onSubmit?: () => void
   onProposeExchange?: () => void
   className?: string
+  textButton?: string
 }
 
 const EditIcon = () => (
@@ -41,6 +42,7 @@ export const InfoSkill = ({
   onSubmit,
   onProposeExchange,
   className,
+  textButton = 'Предложить обмен',
 }: InfoSkillProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -86,7 +88,7 @@ export const InfoSkill = ({
         ) : (
           <div className={styles.singleAction}>
             <Button variant="primary" fullWidth onClick={onProposeExchange}>
-              Предложить обмен
+              {textButton}
             </Button>
           </div>
         )}

@@ -4,7 +4,7 @@ import { HeaderFooter } from '@/wigets/HeaderFooter'
 import { CatalogPageUI, type ActiveFilter } from '@/wigets/pages/CatalogPageUI'
 import { filterUsers, type FilterParams } from '@/features/filter'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { fetchAllUsers, toggleLikedUsers } from '@/entities/user'
+import { fetchAllUsers, toggleLikedUserAsync } from '@/entities/user'
 import { getSkills } from '@/entities/skill'
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants'
 import type { UserCardItem } from '@/wigets/UserCardsContainer/UserCardsContainer'
@@ -66,7 +66,7 @@ export default function CatalogPage() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
 
-  const { users, isAuth, authUser, currentUser, likedUsersId, isLoading, error } =
+  const { users, isAuth, authUser, currentUser, likedUsersIds, isLoading, error } =
     useAppSelector((state) => state.user)
   const { items: skills } = useAppSelector((state) => state.skills)
   const requestedIds = useMemo(() => new Set<string>(), [])
@@ -146,15 +146,15 @@ export default function CatalogPage() {
         about: user.about,
         avatarUrl: user.avatarUrl ?? '',
         likesCount: user.likesCount,
-        isFavorite: likedUsersId.includes(user.id),
+        isFavorite: likedUsersIds.includes(user.id),
         isExchangeRequested: requestedIds.has(user.id),
         teachingSkills: userSkills?.teach ?? [],
         learningSkills: userSkills?.learn ?? [],
-        onFavoriteClick: () => dispatch(toggleLikedUsers(user.id)),
+        onFavoriteClick: () => dispatch(toggleLikedUserAsync(user.id)),
         onDetailsClick: () => handleOpenSkill(primarySkillId),
       }
     },
-    [skillsByAuthor, likedUsersId, requestedIds, dispatch, handleOpenSkill],
+    [skillsByAuthor, likedUsersIds, requestedIds, dispatch, handleOpenSkill],
   )
 
   const allCardItems = useMemo(() => users.map(toCardItem), [users, toCardItem])
@@ -270,6 +270,22 @@ useEffect(() => {
           setFilters((prev) => ({
             ...prev,
             cityIds: prev.cityIds.filter((c) => c !== city),
+          })),
+      })
+    }
+    for (const skillId of filters.skillIds) {
+      const category = SKILL_CATEGORIES.find(
+        (cat) => cat.id === skillId || cat.subcategories.some((sub) => sub.id === skillId),
+      )
+      const sub = category?.subcategories.find((sub) => sub.id === skillId)
+      
+      list.push({
+        id: `skill-${skillId}`,
+        label: sub?.name ?? category?.name ?? skillId,
+        onRemove: () =>
+          setFilters((prev) => ({
+            ...prev,
+            skillIds: prev.skillIds.filter((id) => id !== skillId),
           })),
       })
     }

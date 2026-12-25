@@ -1,7 +1,7 @@
 import styles from './CreateSkillPage.module.css'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import { SkillRegister } from '@/wigets/pages/SkillRegister/SkillRegister'
 import type { FormSkillValues } from '@/wigets/FormSkill'
 import type { FormUserValues } from '@/wigets/FormUser'
@@ -12,11 +12,9 @@ import {
   SKILL_CATEGORIES,
   LOCAL_STORAGE_KEYS,
 } from '@/shared/lib/constants'
-import type { User, Skill, AuthUser } from '@/shared/types'
-import { saveUser } from '@/api/users'
-import { saveSkill } from '@/api/skills'
-import { register } from '@/entities/user'
-import { addSkill } from '@/entities/skill'
+import type { User } from '@/shared/types'
+import { registerAsync } from '@/entities/user'
+import { addSkillAsync } from '@/entities/skill'
 
 const STEP2_KEY = 'skillswap_register_step2'
 
@@ -30,7 +28,7 @@ const fileToDataUrl = (file: File): Promise<string> =>
 
 export default function CreateSkillPage() {
   const navigate = useNavigate()
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
 
   const [values, setValues] = useState<FormSkillValues>()
   const [images, setImages] = useState<string[]>([])
@@ -108,7 +106,6 @@ export default function CreateSkillPage() {
       }
 
       const userId = crypto.randomUUID()
-      const skillId = crypto.randomUUID()
       const createdAt = new Date().toISOString()
 
       const learn = SKILL_CATEGORIES.flatMap(
@@ -118,8 +115,9 @@ export default function CreateSkillPage() {
           profile.subcategoryIds.includes(item.id),
         )
         .map((item) => item.name)
-
+      
       const avatarUrl = profile.avatarPreviewUrl
+      
       let avatar: string | null = null
 
       if (avatarUrl?.startsWith('data:')) {
@@ -132,82 +130,44 @@ export default function CreateSkillPage() {
         )
       }
 
-      const user: User = {
+      const userProfile: Partial<User> = {
         id: userId,
         name: profile.name,
-        email: credentials.email,
-        password: credentials.password,
-        gender:
-          profile.gender === 'Мужской' ? 'male' : 'female',
-        birthDate: profile.birthDate
-          .split('.')
-          .reverse()
-          .join('-'),
+        gender: profile.gender === 'Мужской' ? 'male' : 'female',
+        birthDate: profile.birthDate.split('.').reverse().join('-'),
         city: profile.city,
         about: '',
         avatarUrl: avatar,
         likesCount: 0,
-        likedUserIds: [],
         learn,
+        likedUserIds: [],
         createdAt,
       }
+      const registerResult = await dispatch(registerAsync({
+        email: credentials.email,
+        password: credentials.password,
+        profile: userProfile,
+      })).unwrap()
+      const createdUserId = registerResult.authUser.id
 
-      const skill: Skill = {
-        id: skillId,
-        title: values.title.trim(),
-        description: values.description.trim(),
-        category: category.name,
-        tags: [subcategory.name],
-        imageUrl: images,
-        authorId: userId,
-        type: 'teach',
-        createdAt,
-      }
+      const skill = await dispatch(addSkillAsync({
+      id: crypto.randomUUID(),
+      title: values.title.trim(),
+      description: values.description.trim(),
+      category: category.name,
+      tags: [subcategory.name],
+      imageUrl: images,
+      authorId: createdUserId,
+      type: 'teach',
+      createdAt,
+    })).unwrap()
 
-      const authUser: AuthUser = {
-        id: userId,
-        name: user.name,
-        email: user.email,
-        token: crypto.randomUUID(),
-      }
-
-      const storageKeys = [
-        'skillswap_created_users',
-        'skillswap_created_skills',
-        LOCAL_STORAGE_KEYS.AUTH_USER,
-      ]
-
-      const previousValues = storageKeys.map(
-        (key) => localStorage.getItem(key),
-      )
-
-      try {
-        saveUser(user)
-        saveSkill(skill)
-
-        dispatch(register({ authUser, profile: user }))
-        dispatch(addSkill(skill))
-      } catch (saveError) {
-        storageKeys.forEach((key, index) => {
-          const previous = previousValues[index]
-
-          if (previous === null) {
-            localStorage.removeItem(key)
-          } else {
-            localStorage.setItem(key, previous)
-          }
-        })
-
-        throw saveError
-      }
-
-      localStorage.removeItem(
-        LOCAL_STORAGE_KEYS.REGISTRATION_DRAFT,
-      )
+      localStorage.removeItem(LOCAL_STORAGE_KEYS.REGISTRATION_DRAFT)
       localStorage.removeItem(STEP2_KEY)
 
       setIsPreviewOpen(false)
-      navigate(ROUTES.SKILL.replace(':id', skillId), {
+
+      navigate(ROUTES.SKILL.replace(':id', skill.id), {
         replace: true,
         state: { skillCreated: true },
       })

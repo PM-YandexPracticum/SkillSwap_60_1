@@ -2,14 +2,15 @@ import { SimilarOfferItem, SkillPageUI } from '@/wigets/pages/SkillPageUI'
 import { generatePath, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks.ts';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getSkills } from '@/entities/skill';
-import { fetchAllUsers, toggleLikedUsers, User } from '@/entities/user';
+import { fetchAllUsers, toggleLikedUserAsync, User } from '@/entities/user';
 import { HeaderFooter } from '@/wigets/HeaderFooter';
 import { differenceInYears, parseISO } from 'date-fns';
 import { ROUTES, SKILL_CATEGORIES } from '@/shared/lib/constants.ts'
 import { filterUsers } from '@/features/filter'
 import { ModalApproved } from '@/shared/ui/ModalApproved/ModalApproved'
+import { Notification } from '@/shared/ui/Notification'
 
 export default function SkillPage() {
   const { id } = useParams();
@@ -17,6 +18,7 @@ export default function SkillPage() {
   const location = useLocation();
 
   const isCreatedModalOpen = location.state?.skillCreated === true
+  const [showNotification, setShowNotification] = useState(false)
 
   const handleCloseCreatedModal = () => {
     navigate(location.pathname + location.search + location.hash, {
@@ -27,7 +29,11 @@ export default function SkillPage() {
   const dispatch = useAppDispatch();
 
   const skills = useAppSelector((state) => state.skills.items);
-  const { users, likedUsersId } = useAppSelector((state) => state.user);
+  const { users, likedUsersIds } = useAppSelector((state) => state.user);
+
+  const handleProposeExchange = () => {
+    setShowNotification(true)
+  }
 
   useEffect(() => {
     dispatch(getSkills());
@@ -55,8 +61,8 @@ export default function SkillPage() {
       likesCount: user.likesCount,
       teachingSkills: userSkills.filter((skill) => skill.type === 'teach'),
       learningSkills: userSkills.filter((skill) => skill.type === 'learn'),
-      isFavorite: likedUsersId.includes(user.id),
-      onFavoriteClick: () => dispatch(toggleLikedUsers(user.id)),
+      isFavorite: likedUsersIds.includes(user.id),
+      onFavoriteClick: () => dispatch(toggleLikedUserAsync(user.id)),
     }
   }
 
@@ -107,6 +113,7 @@ export default function SkillPage() {
           categoryLabel: [skill.category, ...skill.tags].join(' / '),
           description: skill.description,
           images: skill.imageUrl,
+          onProposeExchange: handleProposeExchange,
         }}
         similarOffers={similarOffers}
         isFavorite={authorCard.isFavorite}
@@ -121,6 +128,12 @@ export default function SkillPage() {
       >
         Теперь вы можете предложить обмен
       </ModalApproved>
+      {showNotification && (
+        <Notification
+          message="Заявка на обмен отправлена!"
+          onClose={() => setShowNotification(false)}
+        />
+      )}
     </HeaderFooter>
   )
 }

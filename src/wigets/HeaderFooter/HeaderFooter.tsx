@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Header } from '@/wigets/Header';
 import { Footer } from '@/wigets/Footer';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { logout } from '@/entities/user';
+import { logoutAsync } from '@/entities/user';
 import { ROUTES } from '@/shared/lib/constants';
 import styles from './HeaderFooter.module.css';
 
@@ -57,7 +57,7 @@ export const HeaderFooter = ({
       onLogout();
       return;
     }
-    dispatch(logout());
+    dispatch(logoutAsync());
     navigate(ROUTES.HOME);
   };
 
@@ -77,7 +77,7 @@ export const HeaderFooter = ({
       <main className={`${styles.main} ${mainClassName ?? ''}`.trim()}>
         {children}
       </main>
-      <Footer />
+      <Footer allSkills={ROUTES.ALL_SKILLS} />
     </div>
   );
 };

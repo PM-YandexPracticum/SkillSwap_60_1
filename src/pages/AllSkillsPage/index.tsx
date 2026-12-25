@@ -1,11 +1,8 @@
-import { HeaderFooter } from '@/wigets/HeaderFooter'
-import { AllSkillsCategory } from '@/wigets/AllSkillsCategory'
+import { AllSkillsPageUI } from '@/wigets/pages/AllSkillsPageUI'
 
 export default function AllSkillPage() {
   return (
-    <HeaderFooter>
-      <AllSkillsCategory />
-    </HeaderFooter>
+    <AllSkillsPageUI />
   )
 }
 

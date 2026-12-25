@@ -1,9 +1,16 @@
 import { Logo } from '@/shared/ui/Logo'
 import { NavMenu } from '@/shared/ui/NavMenu/NavMenu'
-import { ROUTES } from '@/shared/lib/constants'
 import styles from './Footer.module.css'
 
-export const Footer = () => {
+interface FooterProps {
+  project?: string;
+  allSkills?: string;
+}
+
+export const Footer = ({
+  project = "/",
+  allSkills = "/"
+}: FooterProps) => {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -15,10 +22,10 @@ export const Footer = () => {
         <nav className={styles.navColumns} aria-label="Навигация в подвале">
           <ul className={styles.column}>
             <li>
-              <NavMenu text="О проекте" to={ROUTES.HOME} />
+              <NavMenu text="О проекте" to={project} />
             </li>
             <li>
-              <NavMenu text="Все навыки" to={ROUTES.HOME} />
+              <NavMenu text="Все навыки" to={allSkills} />
             </li>
           </ul>
 

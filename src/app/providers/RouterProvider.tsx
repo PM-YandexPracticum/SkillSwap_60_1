@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { ROUTES } from '@/shared/lib/constants'
+import { ProtectedRoute } from '@/wigets/ProtectedRoute'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -21,16 +22,15 @@ export function AppRouter() {
         <Routes>
           <Route path={ROUTES.HOME} element={<CatalogPage />} />
           <Route path={ROUTES.SKILL} element={<SkillPage />} />
-          <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
+          <Route path={ROUTES.FAVORITES} element={<ProtectedRoute><FavoritesPage /></ProtectedRoute>} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
           <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-          <Route path={ROUTES.REGISTER_STEP_2} element={<UserRegisterPage />} />
-          <Route path={ROUTES.REGISTER_STEP_3} element={<CreateSkillPage />} />
+          <Route path={ROUTES.REGISTER_STEP_2} element={<ProtectedRoute><UserRegisterPage /></ProtectedRoute>} />
+          <Route path={ROUTES.REGISTER_STEP_3} element={<ProtectedRoute><CreateSkillPage /></ProtectedRoute>} />
           <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage />} />
 
           {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
-          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-          <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
+          <Route path={ROUTES.PROFILE} element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

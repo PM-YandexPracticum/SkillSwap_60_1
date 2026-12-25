@@ -1,4 +1,0 @@
-export {AllSkillPage} from './AllSkillPage'
-
-
-
