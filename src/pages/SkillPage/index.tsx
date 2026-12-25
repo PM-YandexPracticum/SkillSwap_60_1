@@ -60,6 +60,17 @@ export default function SkillPage() {
     return <NotFoundPage code={500} />
   }
 
+   const hasExchangeProposal = !!allExchangeProposal.find((item) => item === author.id)
+
+  const handleProposeExchange = () => {
+    if(!isAuth) {
+      navigate(ROUTES.REGISTER)
+      return
+    }
+    setShowNotification(true)
+    dispatch(addExchangeProposalAsync(id ?? ''))
+  }
+
   const authorCard = {
     ...mapUserToCardItem({
       user: author as User,
